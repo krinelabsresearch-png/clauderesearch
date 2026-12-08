@@ -169,5 +169,40 @@ class TestLedgerCycle(unittest.TestCase):
             self.assertIn("Simulazione value betting", engine.write_report(c))
 
 
+class TestTennis(unittest.TestCase):
+    def _m(self, **odds):
+        from vbengine.tennis import TMatch
+        m = TMatch("ATP", dt.date(2025, 5, 1), "X", "ATP250", "Clay", "1st Round", 3, "Alfa A.", "Beta B.",
+                   10, 50, "Completed", 0)
+        m.odds.update(odds)
+        return m
+
+    def test_names(self):
+        from vbengine.tennis import name_sim, surname
+        self.assertEqual(surname("Auger-Aliassime F."), "augeraliassime")
+        self.assertEqual(surname("Cerundolo J.M."), "cerundolo")
+        self.assertEqual(name_sim("De Minaur A.", "de Minaur"), 1.0)
+        self.assertLess(name_sim("Sinner J.", "Alcaraz"), 0.5)
+
+    def test_value_side_and_reference(self):
+        from vbengine.tennis import Strat, candidates
+        m = self._m(PS=(1.50, 2.70), B365=(1.45, 3.00), Avg=(1.45, 2.80))
+        (c,) = candidates(m, None, Strat(agree=False, min_ev=0.0))
+        self.assertEqual((c["side"], c["book"]), (1, "B365"))   # 3.00 contro quota giusta ~2.8
+        # senza Pinnacle si usa Betfair; il riferimento non è mai scommettibile
+        m2 = self._m(BFE=(1.50, 2.70), B365=(1.45, 3.00), Avg=(1.45, 2.80))
+        self.assertEqual(candidates(m2, None, Strat(bettable=("BFE",), agree=False, min_ev=0.0)), [])
+        self.assertEqual(len(candidates(m2, None, Strat(agree=False, min_ev=0.0))), 1)
+
+    def test_symmetric_in_winner(self):
+        """Scambiare vincitore e perdente non deve cambiare la scelta (niente informazione sul risultato)."""
+        from vbengine.tennis import Strat, candidates
+        a = self._m(PS=(1.50, 2.70), B365=(1.45, 3.00), Avg=(1.45, 2.80))
+        b = self._m(PS=(2.70, 1.50), B365=(3.00, 1.45), Avg=(2.80, 1.45))
+        ca, cb = candidates(a, None, Strat(agree=False)), candidates(b, None, Strat(agree=False))
+        self.assertEqual((ca[0]["side"], cb[0]["side"]), (1, 0))
+        self.assertAlmostEqual(ca[0]["ev"], cb[0]["ev"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -78,6 +78,9 @@ def main(argv=None) -> int:
     sub.add_parser("report")
     p = sub.add_parser("scan")
     p.add_argument("--now")
+    p = sub.add_parser("tennis", help="analisi completa del tennis (data/tennis/*.xlsx)")
+    p.add_argument("--polymarket", action="store_true", help="aggiunge il confronto con Polymarket")
+    p.add_argument("--pm-lead", type=float, default=2.0, help="ore prima dell'inizio previsto per il prezzo PM")
     p = sub.add_parser("backtest")
     p.add_argument("--season", default="2526")
     p.add_argument("--leagues", help="lista separata da virgole (default: tutte quelle di config.toml)")
@@ -123,6 +126,9 @@ def main(argv=None) -> int:
                 print(f"  {x['league']:4s} {x['home']} - {x['away']} | {x['market']} {x['selection']:9s} @ "
                       f"{x['odds']:.2f} {x['book']:5s} p {x['p_final']:.3f} (mercato {x['p_market']:.3f}, "
                       f"modello {(x['p_model'] or 0):.3f}) EV {x['ev'] * 100:+.1f}%")
+    elif a.cmd == "tennis":
+        from . import tennis
+        tennis.report(cfgs[0], polymarket=a.polymarket, pm_lead=a.pm_lead)
     elif a.cmd == "backtest":
         from . import backtest as bt
         c = cfgs[0]

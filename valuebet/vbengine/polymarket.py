@@ -33,6 +33,7 @@ SERIES = {
     "D1": 10194, "D2": 10670, "I1": 10203, "I2": 10676, "SP1": 10193, "SP2": 10672,
     "F1": 10195, "F2": 10675, "N1": 10286, "B1": 12351, "P1": 10330, "T1": 10292, "G1": 12356,
 }
+TENNIS_SERIES = {"ATP": 10365, "WTA": 10366}
 
 
 # --------------------------------------------------------------------------- HTTP con cache
@@ -107,8 +108,11 @@ def parse_event(e: dict) -> dict | None:
             "volume": float(vol) if vol else 0.0}
 
 
-def list_events(cfg: Config, league: str, closed: bool = True, max_age_s: float = 6 * 3600) -> list[dict]:
-    sid = SERIES.get(league)
+def list_events(cfg: Config, league: str, closed: bool = True, max_age_s: float = 6 * 3600,
+                parser=None) -> list[dict]:
+    """Eventi di una serie Polymarket. parser: funzione evento -> dict o None (default: partite di calcio 1X2)."""
+    parser = parser or parse_event
+    sid = SERIES.get(league) or TENNIS_SERIES.get(league)
     if not sid:
         return []
     # paginazione a cursore (/events/keyset): la paginazione con offset si ferma a ~2000 eventi
@@ -121,7 +125,7 @@ def list_events(cfg: Config, league: str, closed: bool = True, max_age_s: float 
         page = _get_json(f"{GAMMA}/events/keyset?{urllib.parse.urlencode(params)}",
                          os.path.join(cdir, f"ks_{league}_{int(closed)}_{n}.json"), max_age_s)
         events = page.get("events") or []
-        out += [p for p in (parse_event(e) for e in events) if p]
+        out += [p for p in (parser(e) for e in events) if p]
         cursor = page.get("next_cursor")
         n += 1
         if not events or not cursor or len(events) < 100:
