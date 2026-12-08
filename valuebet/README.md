@@ -1,0 +1,83 @@
+# valuebet — motore di value betting con simulazione su conto fittizio
+
+Sistema quasi interamente in codice (Python, solo libreria standard): raccoglie quote e risultati, calcola la quota
+giusta, sceglie le value bet, dimensiona le puntate, registra le scommesse fittizie, le regola con i risultati
+reali e misura il CLV. Un LLM serve solo a lanciare i comandi e programmare i cicli: vedi
+[`ORCHESTRAZIONE.md`](ORCHESTRAZIONE.md) per il prompt da dare a Claude Code.
+
+## Come funziona
+
+```
+football-data.co.uk ──► quote (bet365, bwin, altri) + Betfair Exchange/Pinnacle + risultati, xG, chiusure
+        │
+        ├─► Mercato: quota giusta = riferimento sharp senza margine (metodo "power")
+        ├─► Modello: Dixon-Coles con decadimento temporale, 50% gol + 50% xG, regressione verso la media,
+        │            prior per le neopromosse  →  probabilità 1X2 e Over/Under 2.5
+        ├─► Filtri:  ≥3 bookmaker · riferimento sharp liquido (margine ≤ 4%) · quota 1,30–7,00 ·
+        │            quota non fuori linea (>20% sopra la mediana = possibile errore palese) ·
+        │            il modello deve essere d'accordo (prob. modello ≥ prob. mercato) · EV ≥ 1%
+        ├─► Puntate: Kelly 1/4, max 2% del conto per scommessa, 3% per partita, 30% in gioco
+        └─► Registro, regolamento, CLV contro la chiusura sharp, report
+```
+
+Due portafogli simulati in parallelo, 10.000 € ciascuno:
+- **adm**: solo bet365 e bwin, marchi presenti in Italia come concessionari ADM;
+- **ampio**: tutti i bookmaker presenti nei dati (anche non ADM), per misurare quanto conta avere più conti.
+
+## Cosa dice il backtest (walk-forward, 22 campionati europei)
+
+Parametri tarati sulla stagione 2024/25 e poi verificati sulla 2025/26 senza ritoccarli.
+
+| Portafoglio | Stagione | Scommesse | ROI | CLV medio |
+|---|---|---|---|---|
+| adm | 2024/25 (taratura) | 64 | −14,1% | +0,85% |
+| adm | 2025/26 (verifica) | 66 | +27,6% | +0,88% |
+| ampio | 2024/25 | 451 | +3,0% | +2,65% |
+| ampio | 2025/26 | 221 | +20,3% | +1,41% |
+
+Cosa abbiamo imparato:
+1. **Il CLV è positivo e stabile in entrambe le stagioni, il ROI no.** Lo stesso metodo passa da −14% a +28% di
+   ROI: è varianza. Il CLV è l'indicatore da guardare.
+2. **Il modello statistico non batte il mercato** (log-loss 1X2: modello 1,017–1,023 contro mercato sharp
+   0,992–0,996). Usarlo per stimare le probabilità (anche al 25%) portava il CLV a −3/−6%: il modello trova
+   "value" proprio dove sbaglia. **Usato come filtro** (scommetti solo se è d'accordo) migliora invece il CLV in
+   entrambe le stagioni.
+3. **Senza un riferimento sharp non si scommette**: usare la media dei bookmaker al suo posto faceva perdere.
+4. **Più bookmaker = molte più occasioni e migliori**: 3–7 volte le scommesse e CLV più alto.
+5. Con soli bet365 e bwin le occasioni sono poche: circa **1–2 a settimana** su 22 campionati.
+
+## Comandi (dalla cartella `valuebet/`)
+
+```bash
+python3 -m unittest discover -s tests          # test
+python3 -m vbengine init                       # nuova simulazione (2 portafogli, 7 giorni da adesso)
+python3 -m vbengine cycle                      # un ciclo: regola, scommette, aggiorna i report
+python3 -m vbengine status                     # riepilogo JSON
+python3 -m vbengine report                     # rigenera i report
+python3 -m vbengine scan                       # prova a secco sulle quote attuali
+python3 -m vbengine --profile ampio backtest --season 2526 --grid
+```
+
+## File
+
+| Percorso | Contenuto |
+|---|---|
+| `config.toml` | tutti i parametri (non modificarli durante una simulazione) |
+| `vbengine/data.py` | configurazione, download con cache, lettura dei CSV di football-data |
+| `vbengine/model.py` | rimozione del margine (power, Shin, proporzionale), modello Dixon-Coles |
+| `vbengine/engine.py` | value bet, puntate, registro, regolamento, CLV, report |
+| `vbengine/backtest.py` | backtest walk-forward e griglia di parametri |
+| `state/RIEPILOGO.md` | confronto tra i portafogli |
+| `state/<portafoglio>/` | `sim.json`, `ledger.csv` (registro), `runs.csv` (log dei cicli), `report.md`, `last_scan.csv` (ogni esito valutato), `snapshots/` (copie delle quote usate) |
+| `cache/` | CSV scaricati (non versionati) |
+
+## Limiti (da tenere presenti leggendo i risultati)
+
+- **Quote**: snapshot di football-data.co.uk aggiornati circa due volte a settimana (martedì e venerdì
+  pomeriggio). Le scommesse sono simulate a quelle quote, solo se lo snapshot ha meno di 12 ore e la partita non è
+  iniziata. bet365 e bwin sono le versioni internazionali: le quote dei siti .it possono differire.
+- **Mercati**: solo 1X2 e Over/Under 2.5 del calcio europeo. Calci d'angolo, cartellini e giocatori richiedono una
+  fonte di quote per quei mercati (fase successiva).
+- **7 giorni sono pochissimi**: aspettati poche scommesse e un P/L dominato dal caso. Il report mostra l'intervallo
+  atteso e il CLV.
+- Per l'uso reale servono quote in tempo reale dei bookmaker .it (macchina con IP italiano) e più conti.

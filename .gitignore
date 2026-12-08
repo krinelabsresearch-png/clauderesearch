@@ -2,3 +2,6 @@
 __pycache__/
 analisi/pdf/body.pdf
 analisi/pdf/cover.pdf
+
+# valuebet
+valuebet/cache/

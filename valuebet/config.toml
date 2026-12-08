@@ -1,0 +1,70 @@
+# Configurazione del motore di value betting.
+# Durante una simulazione NON modificare questo file: i risultati non sarebbero confrontabili.
+
+[simulation]
+bankroll = 10000.0        # conto fittizio iniziale (EUR)
+days = 7                  # durata della finestra in cui si piazzano scommesse
+
+[data]
+base_url = "https://www.football-data.co.uk"
+current_season = "2627"
+history_seasons = 1       # stagioni precedenti usate per stimare il modello
+leagues = ["E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3",
+           "D1", "D2", "I1", "I2", "SP1", "SP2", "F1", "F2",
+           "N1", "B1", "P1", "T1", "G1"]
+max_snapshot_age_hours = 12   # quote più vecchie = non più prendibili nella realtà: niente scommessa
+min_minutes_before_kickoff = 15
+
+[books]
+# Bookmaker su cui si "scommette": solo marchi presenti anche come concessionari ADM.
+bettable = ["B365", "BW"]
+# Riferimenti affidabili (quota "giusta"): Pinnacle (se presente) e Betfair Exchange.
+sharp = ["PS", "BFE"]
+# Colonne aggregate (non sono bookmaker): media e massimo di mercato.
+aggregates = ["Max", "Avg"]
+max_sharp_overround = 1.04    # se il riferimento ha margine più alto, è poco liquido: si scarta
+
+[model]
+half_life_days = 120      # peso dimezzato ogni 120 giorni
+xg_weight = 0.5           # forza squadre stimata su 50% gol reali + 50% xG (dove disponibili)
+shrink_k = 4.0            # quanto riportare le stime verso la media (in gol attesi)
+promoted_attack = 0.85    # prior per squadre neopromosse
+promoted_defence = 1.15
+max_goals = 10
+max_iterations = 200
+tolerance = 1e-7
+
+[value]
+# Parametri scelti con backtest walk-forward: tarati sulla stagione 2024/25, verificati sulla 2025/26
+# (vedi README, sezione "Cosa dice il backtest"). Usare il modello come stima (w < 1) peggiorava il CLV in
+# entrambe le stagioni; usarlo come FILTRO (require_model_agreement) lo migliorava in entrambe.
+markets = ["1X2", "OU25"]
+w_market_sharp = 1.0        # probabilità = mercato sharp senza margine (il modello fa solo da filtro)
+w_market_consensus = 1.0
+min_ev_sharp = 0.01         # EV minimo vs quota giusta sharp (0.01 > 0.02 per profitto atteso totale nel 2024/25)
+use_consensus = false       # senza riferimento sharp liquido non si scommette (la media di mercato perdeva)
+min_ev_consensus = 0.07
+require_model_agreement = true   # il modello deve dare all'esito almeno la probabilità del mercato
+min_odds = 1.30
+max_odds = 7.0
+min_books_1X2 = 3
+min_books_OU25 = 2
+max_outlier_ratio = 1.20    # quota > 20% sopra la mediana degli altri = sospetta (errore palese), scartata
+
+[staking]
+kelly_fraction = 0.25
+max_stake_pct = 0.02          # massimo 2% del conto per scommessa
+max_event_pct = 0.03          # massimo 3% del conto per partita
+max_open_exposure_pct = 0.30  # massimo 30% del conto in gioco contemporaneamente
+min_stake = 5.0
+round_to = 1.0
+
+# Portafogli simulati in parallelo, ognuno con il proprio conto (simulation.bankroll) e la propria
+# cartella state/<nome>. Stesse regole, cambia solo dove si può scommettere.
+[profiles.adm]
+description = "Solo marchi presenti in Italia come concessionari ADM (bet365, bwin)"
+bettable = ["B365", "BW"]
+
+[profiles.ampio]
+description = "Tutti i bookmaker presenti nei dati (anche non ADM): mostra quanto conta avere più conti"
+bettable = ["*"]
