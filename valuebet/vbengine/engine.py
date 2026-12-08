@@ -49,14 +49,14 @@ def blend(p_mkt, p_mod, w: float) -> list[float]:
 
 
 def named_books(book_odds: dict, cfg: Config) -> list[str]:
-    return [b for b in book_odds if b not in cfg.aggregates]
+    return [b for b in book_odds if b not in cfg.aggregates and b not in cfg.reference_only]
 
 
 def bettable_books(book_odds: dict, cfg: Config) -> list[str]:
-    """"*" = tutti i bookmaker presenti tranne i riferimenti sharp e le colonne aggregate."""
+    """"*" = tutti i bookmaker presenti tranne i riferimenti sharp, le colonne aggregate e le fonti solo-riferimento."""
     if "*" in cfg.bettable:
-        return [b for b in named_books(book_odds, cfg) if b not in cfg.sharp]
-    return [b for b in cfg.bettable if b in book_odds]
+        return [b for b in named_books(book_odds, cfg) if b not in cfg.sharp and b not in cfg.not_bettable]
+    return [b for b in cfg.bettable if b in book_odds and b not in cfg.reference_only]
 
 
 def candidates_for_match(m: Match, model_probs: dict | None, cfg: Config) -> list[dict]:
@@ -77,6 +77,7 @@ def candidates_for_match(m: Match, model_probs: dict | None, cfg: Config) -> lis
         w = cfg.w_sharp if quality == "sharp" else cfg.w_consensus
         p_fin = blend(p_mkt, p_mod, w) if p_mod else list(p_mkt)
         min_ev = cfg.min_ev_sharp if quality == "sharp" else cfg.min_ev_consensus
+        confirm = [mdl.fair_probs(bo[c]) for c in cfg.confirm if bo.get(c)]
         best = None
         for i, sel in enumerate(SELECTIONS[market]):
             if cfg.require_agreement and p_mod[i] < p_mkt[i]:
@@ -89,7 +90,7 @@ def candidates_for_match(m: Match, model_probs: dict | None, cfg: Config) -> lis
                 if others and price / median(others) > cfg.max_outlier_ratio:
                     continue  # quota fuori linea: probabile errore palese / quota vecchia
                 ev = p_fin[i] * price - 1
-                if ev < min_ev:
+                if ev < min_ev or any(pc[i] * price < 1 for pc in confirm):
                     continue
                 if best is None or ev > best["ev"]:
                     best = dict(league=m.league, kickoff=m.kickoff, home=m.home, away=m.away,

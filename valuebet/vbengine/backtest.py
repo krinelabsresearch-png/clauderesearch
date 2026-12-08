@@ -20,12 +20,17 @@ def _block_start(t: dt.datetime) -> dt.datetime:
     return monday + dt.timedelta(days=3) if d.weekday() >= 3 else monday
 
 
-def build_dataset(cfg: Config, season: str, leagues: list[str], verbose: bool = True) -> list[dict]:
+def build_dataset(cfg: Config, season: str, leagues: list[str], verbose: bool = True,
+                  polymarket: bool = False, pm_shift_h: float = 0.0) -> list[dict]:
+    """polymarket=True: aggiunge i prezzi Polymarket (book "PM") allo snapshot e alla chiusura di ogni partita."""
     rows = []
     for lg in leagues:
         cur, hist = load_history(cfg, lg, season)
         if not cur:
             continue
+        if polymarket:
+            from . import polymarket as pm
+            pm.attach(cfg, lg, cur, verbose=verbose, open_shift_h=pm_shift_h)
         priors = mdl.promoted_priors(cur, hist, cfg.model)
         cur.sort(key=lambda m: m.kickoff)
         warm = None
@@ -44,7 +49,10 @@ def build_dataset(cfg: Config, season: str, leagues: list[str], verbose: bool = 
     return rows
 
 
-def simulate(cfg: Config, rows: list[dict]) -> dict:
+def simulate(cfg: Config, rows: list[dict], clv_cfg: Config | None = None) -> dict:
+    """clv_cfg: configurazione da cui prendere il riferimento di chiusura per il CLV (default: cfg). Per
+    confrontare riferimenti diversi va tenuta fissa, altrimenti ognuno si misura col proprio metro."""
+    clv_cfg = clv_cfg or cfg
     bank = peak = cfg.bankroll
     max_dd = 0.0
     bets = []
@@ -57,7 +65,7 @@ def simulate(cfg: Config, rows: list[dict]) -> dict:
             m = by_key[c["event_key"]]
             won = outcome_index(c["market"], m.fthg, m.ftag) == c["sel_index"]
             pnl = stake * (c["odds"] - 1) if won else -stake
-            ref = market_reference(m.close.get(c["market"]) or {}, cfg)
+            ref = market_reference(m.close.get(c["market"]) or {}, clv_cfg)
             clv = c["odds"] * ref[0][c["sel_index"]] - 1 if ref else None
             bets.append({**c, "stake": stake, "pnl": pnl, "clv": clv})
             bank += pnl
@@ -90,6 +98,57 @@ def calibration(cfg: Config, rows: list[dict]) -> dict:
         acc["fusione"].append(-math.log(blend(op[0], pm, cfg.w_sharp)[i]))
         acc["mercato_chiusura"].append(-math.log(cl[0][i]))
     return {k: (sum(v) / len(v) if v else None, len(v)) for k, v in acc.items()}
+
+
+# --------------------------------------------------------------------------- confronto con Polymarket
+PM_VARIANTS = [
+    ("PS+BFE (attuale)", dict(sharp=["PS", "BFE"], confirm=[])),
+    ("PS+BFE+PM (media)", dict(sharp=["PS", "BFE", "PM"], confirm=[])),
+    ("solo PM", dict(sharp=["PM"], confirm=[])),
+    ("PS+BFE, PM conferma", dict(sharp=["PS", "BFE"], confirm=["PM"])),
+]
+
+
+def pm_subset(rows: list[dict]) -> list[dict]:
+    """Partite con prezzo Polymarket allo snapshot e almeno un riferimento sharp classico: stesso campione per tutti."""
+    return [r for r in rows if "PM" in (r["m"].odds.get("1X2") or {})
+            and any(b in (r["m"].odds.get("1X2") or {}) for b in ("PS", "BFE"))]
+
+
+def pm_calibration(cfg: Config, rows: list[dict]) -> list[tuple[str, float, float | None, int]]:
+    """Log-loss 1X2 (più basso = previsione migliore) di ogni riferimento, all'apertura e alla chiusura,
+    sulle sole partite in cui tutti i riferimenti confrontati sono disponibili."""
+    out = []
+    refs = [("PS+BFE", ["PS", "BFE"]), ("PS+BFE+PM", ["PS", "BFE", "PM"]), ("PM", ["PM"])]
+    cfgs = {n: cfg.copy_with(sharp=s, use_consensus=False) for n, s in refs}
+    both = [r for r in rows
+            if all(market_reference(r["m"].odds.get("1X2") or {}, c) for c in cfgs.values())]
+    both_c = [r for r in both
+              if all(market_reference(r["m"].close.get("1X2") or {}, c) for c in cfgs.values())]
+    for name, c in cfgs.items():
+        op = [-math.log(market_reference(r["m"].odds["1X2"], c)[0][outcome_index("1X2", r["m"].fthg, r["m"].ftag)])
+              for r in both]
+        cl = [-math.log(market_reference(r["m"].close["1X2"], c)[0][outcome_index("1X2", r["m"].fthg, r["m"].ftag)])
+              for r in both_c]
+        out.append((name, sum(op) / len(op) if op else float("nan"), sum(cl) / len(cl) if cl else None,
+                    len(op), len(cl)))
+    return out
+
+
+def pm_compare(cfg: Config, rows: list[dict]) -> list[tuple[str, dict, dict]]:
+    """Stesse regole, cambia solo il riferimento della quota giusta. Il CLV è misurato sempre contro la stessa
+    chiusura: PS+BFE (metro abituale) e PS+BFE+PM (metro che include Polymarket)."""
+    clv_a = cfg.copy_with(sharp=["PS", "BFE"], use_consensus=False)
+    clv_b = cfg.copy_with(sharp=["PS", "BFE", "PM"], use_consensus=False)
+    out = []
+    for name, over in PM_VARIANTS:
+        c = cfg.copy_with(use_consensus=False, **over)
+        a = simulate(c, rows, clv_a)
+        b = simulate(c, rows, clv_b)
+        a.pop("detail")
+        b.pop("detail")
+        out.append((name, a, b))
+    return out
 
 
 def grid(cfg: Config, rows: list[dict]) -> list[dict]:

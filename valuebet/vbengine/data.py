@@ -46,6 +46,12 @@ class Config:
         self.sharp = list(b["sharp"])
         self.aggregates = list(b["aggregates"])
         self.max_sharp_overround = float(b["max_sharp_overround"])
+        # fonti usate solo come riferimento: mai scommettibili, non contano tra i bookmaker (es. Polymarket)
+        self.reference_only = list(b.get("reference_only", ["PM"]))
+        # riferimenti di conferma: si scommette solo se l'EV è >= 0 anche contro ciascuno di essi (se presente)
+        self.confirm = list(b.get("confirm", []))
+        # mai scommettibili, anche con bettable = ["*"] (oltre ai riferimenti sharp attivi)
+        self.not_bettable = list(b.get("not_bettable", ["PS", "BFE"]))
         self.model = m
         self.markets = list(v["markets"])
         self.w_sharp = float(v["w_market_sharp"])

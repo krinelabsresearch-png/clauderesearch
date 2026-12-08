@@ -82,6 +82,10 @@ def main(argv=None) -> int:
     p.add_argument("--season", default="2526")
     p.add_argument("--leagues", help="lista separata da virgole (default: tutte quelle di config.toml)")
     p.add_argument("--grid", action="store_true", help="prova una griglia di parametri")
+    p.add_argument("--polymarket", action="store_true",
+                   help="aggiunge i prezzi Polymarket e confronta i riferimenti sulle partite coperte")
+    p.add_argument("--pm-shift", type=float, default=0.0,
+                   help="(verifica) legge il prezzo Polymarket N ore prima dello snapshot delle quote")
     a = ap.parse_args(argv)
     base = load_config(a.config)
     cfgs = [base.for_profile(a.profile)] if a.profile else base.all_profiles()
@@ -125,7 +129,22 @@ def main(argv=None) -> int:
         leagues = a.leagues.split(",") if a.leagues else c.leagues
         print(f"Backtest stagione {a.season}, portafoglio {c.profile}, {len(leagues)} campionati "
               f"(download e stima, qualche minuto)...")
-        rows = bt.build_dataset(c, a.season, leagues)
+        if a.polymarket:
+            from .polymarket import SERIES
+            leagues = [lg for lg in leagues if lg in SERIES]
+        rows = bt.build_dataset(c, a.season, leagues, polymarket=a.polymarket, pm_shift_h=a.pm_shift)
+        if a.polymarket:
+            sub = bt.pm_subset(rows)
+            print(f"\nPartite con prezzo Polymarket allo snapshot: {len(sub)} su {len(rows)}")
+            print("Log-loss 1X2 (più basso = meglio), stesse partite per tutti:")
+            for name, lo, lc, no, nc in bt.pm_calibration(c, sub):
+                print(f"  {name:12s} apertura {lo:.4f} (n={no})   chiusura "
+                      f"{'n/d' if lc is None else f'{lc:.4f}'} (n={nc})")
+            print("Strategia sulle partite coperte (CLV contro chiusura PS+BFE | contro chiusura PS+BFE+PM):")
+            for name, ra, rb in bt.pm_compare(c, sub):
+                clv_b = "n/d" if rb["avg_clv"] is None else f"{rb['avg_clv'] * 100:+.2f}%"
+                print(f"  {name:22s} " + bt.fmt_row(ra) + f" | {clv_b}")
+            return 0
         print("\nQualità delle probabilità 1X2 (log-loss medio, più basso = meglio):")
         for k, (v, n) in bt.calibration(c, rows).items():
             print(f"  {k:18s} {'n/d' if v is None else f'{v:.4f}'}  (n={n})")
