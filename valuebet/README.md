@@ -46,6 +46,29 @@ Cosa abbiamo imparato:
 4. **Più bookmaker = molte più occasioni e migliori**: 3–7 volte le scommesse e CLV più alto.
 5. Con soli bet365 e bwin le occasioni sono poche: circa **1–2 a settimana** su 22 campionati.
 
+## Polymarket come riferimento (backtest `--polymarket`)
+
+Prezzi pubblici di Polymarket (solo lettura) abbinati alle partite di football-data: 2.763/2.813 partite nel
+2026/27, 2.719/7.106 nel 2025/26 (Polymarket copre il calcio da dicembre 2025; nessuna partita per B1 e G1).
+CLV sempre misurato contro la chiusura PS+BFE, tra parentesi il numero di scommesse.
+"−4h" = prezzo PM letto 4 ore prima dello snapshot delle quote (verifica di robustezza).
+
+| Riferimento | 26/27 ampio | 25/26 ampio | 26/27 adm | 25/26 adm | con PM −4h |
+|---|---|---|---|---|---|
+| PS+BFE (attuale) | +1,52% (52) | +0,94% (71) | +0,93% (32) | +2,85% (19) | invariato |
+| PS+BFE+PM (media) | +3,44% (66) | +1,54% (80) | +3,12% (40) | +2,79% (22) | sparisce nel 25/26 |
+| solo PM | +1,90% (85) | +1,48% (99) | +1,65% (54) | +0,02% (37) | ~0 o negativo |
+| PS+BFE, PM conferma | +3,73% (40) | +2,18% (39) | +3,47% (24) | +5,58% (12) | +2,97 / +1,53 / +2,05 / +4,79% |
+
+Cosa abbiamo imparato:
+1. **Da solo Polymarket non è migliore di Pinnacle/Betfair** (log-loss 1X2 uguale all'apertura, peggiore alla
+   chiusura).
+2. Il suo "anticipo" sui movimenti di Pinnacle/Betfair dipende dall'orario: leggendo il prezzo 4 ore prima
+   l'effetto si riduce di 3–10 volte. Una parte del miglioramento è quindi dovuta a un prezzo PM più recente delle quote.
+3. **Come conferma** (scommetti solo se l'EV è ≥ 0 anche contro Polymarket) migliora il CLV in tutti e 4 i casi,
+   anche con il prezzo spostato di 4 ore, ma riduce le scommesse del 25–50%: campioni piccoli (9–40), da riverificare.
+   Disponibile con `confirm = ["PM"]` nella sezione `[books]`; **non attivo** nella configurazione.
+
 ## Comandi (dalla cartella `valuebet/`)
 
 ```bash
