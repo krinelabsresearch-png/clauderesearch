@@ -48,6 +48,8 @@ Cosa abbiamo imparato:
 
 ## Polymarket come riferimento (backtest `--polymarket`)
 
+Analisi complete, spiegate passo per passo: [`ANALISI_POLYMARKET.md`](ANALISI_POLYMARKET.md).
+
 Prezzi pubblici di Polymarket (solo lettura) abbinati alle partite di football-data: 2.763/2.813 partite nel
 2026/27, 2.719/7.106 nel 2025/26 (Polymarket copre il calcio da dicembre 2025; nessuna partita per B1 e G1).
 CLV sempre misurato contro la chiusura PS+BFE, tra parentesi il numero di scommesse.
