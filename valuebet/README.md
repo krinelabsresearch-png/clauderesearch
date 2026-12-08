@@ -69,6 +69,29 @@ Cosa abbiamo imparato:
    anche con il prezzo spostato di 4 ore, ma riduce le scommesse del 25–50%: campioni piccoli (9–40), da riverificare.
    Disponibile con `confirm = ["PM"]` nella sezione `[books]`; **non attivo** nella configurazione.
 
+## Tennis ATP/WTA 2023-2026 (`python3 -m vbengine tennis [--polymarket]`)
+
+File di tennis-data.co.uk in `data/tennis/` (20.671 partite). Quote solo di chiusura (niente CLV); nel 2026 manca
+Pinnacle, sostituita da Betfair Exchange. Risultati principali (ROI a puntata fissa, EV minimo 1%, senza filtro Elo):
+
+| Prova | Scommesse | ROI | Nota |
+|---|---|---|---|
+| bet365 vs Pinnacle 2023-24 | 790 | +0,9% | z 0,2: non significativo |
+| bet365 vs Pinnacle 2025 | 224 | +2,5% | z 0,3 |
+| bet365 vs Betfair 2026 | 222 | −4,1% | Betfair non regge come riferimento |
+| quota massima di mercato vs Pinnacle 2023-25 | 4.832 | ~0% | linea migliore tra molti bookmaker (non ADM) |
+| bet365, riferimento sharp+Polymarket (ott 2025-nov 2026) | 169 | +14,2% | z 1,5; tutto il guadagno viene da ~60 partite con prezzi PM molto diversi |
+| idem, escluse le partite con disaccordo PM > 5 punti | 112 | +1,5% | z 0,1 |
+
+1. Il mercato del tennis alla chiusura è efficiente: bet365, media e Pinnacle prevedono allo stesso modo
+   (log-loss 0,57–0,60). L'Elo è molto peggiore (0,61–0,64) e come filtro non aiuta.
+2. Forte distorsione favorito/sfavorito: puntando su tutti i giocatori con meno del 15% di probabilità si perde il
+   35% con bet365 (27% con Pinnacle); sui grandi favoriti (>85%) si va in pari.
+3. Polymarket prevede come Betfair/Pinnacle (stessa log-loss) e non migliora vicino all'inizio (nessun segnale di
+   prezzi a partita iniziata); i grandi disaccordi (>15 punti) li vince solo metà delle volte.
+4. Conclusione: con quote di chiusura il tennis non mostra un vantaggio sfruttabile su bet365; servirebbero quote di
+   apertura e un riferimento Pinnacle in tempo reale.
+
 ## Comandi (dalla cartella `valuebet/`)
 
 ```bash
@@ -80,6 +103,7 @@ python3 -m vbengine report                     # rigenera i report
 python3 -m vbengine scan                       # prova a secco sulle quote attuali
 python3 -m vbengine --profile ampio backtest --season 2526 --grid
 python3 -m vbengine --profile ampio backtest --season 2627 --polymarket [--pm-shift 4]
+python3 -m vbengine tennis --polymarket            # analisi tennis completa
 ```
 
 ## File
@@ -91,6 +115,8 @@ python3 -m vbengine --profile ampio backtest --season 2627 --polymarket [--pm-sh
 | `vbengine/model.py` | rimozione del margine (power, Shin, proporzionale), modello Dixon-Coles |
 | `vbengine/engine.py` | value bet, puntate, registro, regolamento, CLV, report |
 | `vbengine/backtest.py` | backtest walk-forward, griglia di parametri, confronto con Polymarket |
+| `vbengine/tennis.py` | tennis: lettura xlsx, Elo, analisi del mercato, backtest, Polymarket |
+| `data/tennis/` | file ATP/WTA 2023-2026 di tennis-data.co.uk |
 | `vbengine/polymarket.py` | prezzi pubblici Polymarket (solo lettura) e abbinamento delle partite |
 | `state/RIEPILOGO.md` | confronto tra i portafogli |
 | `state/<portafoglio>/` | `sim.json`, `ledger.csv` (registro), `runs.csv` (log dei cicli), `report.md`, `last_scan.csv` (ogni esito valutato), `snapshots/` (copie delle quote usate) |
