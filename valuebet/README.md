@@ -56,6 +56,7 @@ python3 -m vbengine status                     # riepilogo JSON
 python3 -m vbengine report                     # rigenera i report
 python3 -m vbengine scan                       # prova a secco sulle quote attuali
 python3 -m vbengine --profile ampio backtest --season 2526 --grid
+python3 -m vbengine --profile ampio backtest --season 2627 --polymarket [--pm-shift 4]
 ```
 
 ## File
@@ -66,7 +67,8 @@ python3 -m vbengine --profile ampio backtest --season 2526 --grid
 | `vbengine/data.py` | configurazione, download con cache, lettura dei CSV di football-data |
 | `vbengine/model.py` | rimozione del margine (power, Shin, proporzionale), modello Dixon-Coles |
 | `vbengine/engine.py` | value bet, puntate, registro, regolamento, CLV, report |
-| `vbengine/backtest.py` | backtest walk-forward e griglia di parametri |
+| `vbengine/backtest.py` | backtest walk-forward, griglia di parametri, confronto con Polymarket |
+| `vbengine/polymarket.py` | prezzi pubblici Polymarket (solo lettura) e abbinamento delle partite |
 | `state/RIEPILOGO.md` | confronto tra i portafogli |
 | `state/<portafoglio>/` | `sim.json`, `ledger.csv` (registro), `runs.csv` (log dei cicli), `report.md`, `last_scan.csv` (ogni esito valutato), `snapshots/` (copie delle quote usate) |
 | `cache/` | CSV scaricati (non versionati) |
