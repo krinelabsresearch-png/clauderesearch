@@ -7,3 +7,4 @@ analisi/pdf/cover.pdf
 valuebet/cache/
 valuebet/ml/data/*.parquet
 valuebet/ml/preds/*.parquet
+valuebet/catboost_info/
