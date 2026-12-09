@@ -25,7 +25,10 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
       `bivariate.py` (+ `bivariate_params.json`) → `ml/preds/{catboost,glm,rf}.parquet`
 - [ ] Ottimizzazione iperparametri con Optuna (subagente Sonnet, DOPO feature_sets.json): LightGBM e XGBoost,
       pesi temporali, finestra; script `ml/models/lgbm.py` e `ml/tuning.py` → `ml/preds/{lgbm,xgb_v2}.parquet`
-- [ ] Rieseguire A e B con previsioni dal 1415 (per lo stacking) e tutti i modelli con il feature set finale
+- [ ] SUBITO DOPO la feature engineering (richiesta utente, in parallelo al resto): riaddestrare tutti i modelli in modo
+      intelligente con un minimo di validazione degli iperparametri sulle stagioni di selezione:
+      A (Dixon-Coles) e B (rating) con previsioni dal 1415 e ritaratura leggera; C+/XGBoost e LightGBM sui nuovi
+      feature set (Optuna leggero, pesi temporali); CatBoost/GLM/RF rilanciati con `--feature-set selezione_v2`
 - [ ] Stacking (`python3 -m ml.stacking --modelli ...`), pesi stimati solo sul passato
 - [ ] Test finale una sola volta: `python3 -m ml.evaluate --dal 1819 --out ml/RISULTATI_V2.md`
 - [ ] Backtest di TUTTI i modelli: `OMP_NUM_THREADS=1 python3 -m ml.backtest_modelli --modelli-extra <tutti i nuovi>`
