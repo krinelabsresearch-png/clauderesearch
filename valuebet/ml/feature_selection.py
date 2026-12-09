@@ -8,12 +8,18 @@ multiclasse 1X2; matrice dei punteggi con correzione Dixon-Coles ρ (stimato una
 base e poi fisso), riconciliata con l'1X2 del classificatore; obiettivo = log-loss 1X2 + 0,3 × log-loss del
 risultato esatto (common.objective). Finestre walk-forward di common.folds (andata e ritorno di ogni stagione,
 addestramento su tutte le partite precedenti). Nessuna metrica sulle stagioni >= 1819.
+Rumore: con feature_fraction/bagging un solo seme sposta l'obiettivo fino a ~1‰ (anche solo cambiando l'ordine
+delle colonne); ogni configurazione è quindi la media delle previsioni di 2 semi, e si misurano come controlli la
+stessa base con altri 2 semi e la base + 5 colonne di rumore puro. Le differenze sotto ~0,3-0,5‰ non sono
+distinguibili dal rumore.
 
 Passi
 1. base_v1: tutte le feature attuali + rating del modello B.
 2. base_v1 + una nuova famiglia di ml/data/features_v2.parquet alla volta; tutte_v2 = base + tutte le nuove.
-3. Ablazione per famiglia (una alla volta) a partire da tutte_v2; pesi temporali con emivita 1, 2, 4 anni.
-4. Rimozione greedy delle famiglie inutili (si toglie solo se l'obiettivo non peggiora), poi ridondanza
+3. Ablazione per famiglia (una alla volta; classifica+motivazione e tiri+angoli+stile accorpate) a partire da
+   tutte_v2; pesi temporali con emivita 1, 2, 4 anni.
+4. Rimozione greedy delle famiglie la cui ablazione migliora (Δ <= 0 in media e in almeno 3 stagioni su 4;
+   si toglie davvero solo se, tolta insieme alle precedenti, l'obiettivo non peggiora più di 0,1‰), poi ridondanza
    dentro le famiglie con importanza per permutazione a gruppi (stessa statistica per casa/trasferta/diff,
    permutate insieme) sulle finestre di selezione: per ogni statistica si tengono al più 2 finestre e si
    eliminano i gruppi con importanza <= 0.
@@ -28,6 +34,7 @@ import os
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ[_v] = "2"
 
+import glob  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import re  # noqa: E402
@@ -50,6 +57,7 @@ PAR = dict(learning_rate=0.05, num_leaves=12, min_child_samples=200, feature_fra
            bagging_freq=1, lambda_l2=5.0, max_bin=63, cat_smooth=50, min_data_per_group=200, num_threads=2,
            verbose=-1, seed=7, deterministic=True, force_col_wise=True)
 ALBERI = {"pois": 400, "cls": 300}
+SEMI = (7, 8)         # ogni configurazione = media di 2 semi
 TOL = 0.0001          # peggioramento tollerato (obiettivo medio) per togliere una famiglia
 T0 = time.time()
 
@@ -192,8 +200,9 @@ def esegui(ds, nome, feats, hl=None, seed=7) -> pd.DataFrame:
     os.makedirs(CACHE, exist_ok=True)
     key = _chiave(feats, hl, seed)
     fn = os.path.join(CACHE, f"{nome}__{key}.parquet")
-    if os.path.exists(fn):
-        return pd.read_parquet(fn)
+    vecchi = glob.glob(os.path.join(CACHE, f"*__{key}.parquet"))    # stessa configurazione, altro nome
+    if vecchi:
+        return pd.read_parquet(vecchi[0])
     t = time.time()
     PAR["seed"] = seed
     out = []
@@ -210,6 +219,16 @@ def esegui(ds, nome, feats, hl=None, seed=7) -> pd.DataFrame:
     json.dump({"feats": feats, "hl": hl, "seed": seed}, open(fn.replace(".parquet", ".json"), "w"))
     log(f"{nome}: {len(feats)} feature, emivita {hl}, {time.time() - t:.0f}s")
     return res
+
+
+def esegui_ens(ds, nome, feats, hl=None, semi=None) -> pd.DataFrame:
+    """Media delle previsioni (λ e 1X2) di più semi: riduce il rumore dovuto al campionamento casuale di
+    colonne e righe di LightGBM (con un solo seme la differenza tra due semi arriva a ~1‰ dell'obiettivo)."""
+    ps = [esegui(ds, f"{nome}_s{sd}", feats, hl, sd) for sd in (semi or SEMI)]
+    out = ps[0].copy()
+    for c in ("lh", "la", "p0", "p1", "p2"):
+        out[c] = np.mean([p[c].to_numpy() for p in ps], 0)
+    return out
 
 
 def perdite(pred: pd.DataFrame, ref: pd.DataFrame, rho: float) -> pd.DataFrame:
@@ -341,30 +360,37 @@ def main():
     tutte = list(dict.fromkeys(C.feature_list(ds)))     # (feature_list ripete lega_cat: prefisso "lega_")
     nuove = [c for c in tutte if c.startswith(tuple(NUOVE.values()))]
     base = [c for c in tutte if c not in nuove]
+    rng = np.random.default_rng(0)
+    for i in range(5):                                  # controllo: colonne di puro rumore
+        ds[f"rumore_{i}"] = rng.normal(size=len(ds))
     log(f"{len(ds)} partite (< 1819), feature base {len(base)}, nuove {len(nuove)}")
     fam_of = {c: famiglie(c) for c in tutte}
     R = Registro(ds)
     solo_report = "--report" in sys.argv
 
-    def run(passo, nome, feats, hl=None, rif=None, seed=7):
-        fn_ok = os.path.exists(os.path.join(CACHE, f"{nome}__{_chiave(feats, hl, seed)}.parquet"))
-        if solo_report and not fn_ok:
+    def run(passo, nome, feats, hl=None, rif=None, semi=None):
+        semi = semi or SEMI
+        if solo_report and not all(glob.glob(os.path.join(CACHE, f"*__{_chiave(feats, hl, sd)}.parquet"))
+                                   for sd in semi):
             return None
-        return R.aggiungi(passo, nome, esegui(ds, nome, feats, hl, seed), feats, hl, rif)
+        return R.aggiungi(passo, nome, esegui_ens(ds, nome, feats, hl, semi), feats, hl, rif)
 
-    # 1. base
+    # 1. base e controlli di rumore (stesse feature con altri semi; 5 colonne di rumore)
     run("1-base", "base_v1", base)
-    run("1-base", "base_v1_seed2", base, rif="base_v1", seed=8)     # rumore di seme
-    # 2. una famiglia nuova alla volta
+    run("1-rumore", "base_v1_semi9-10", base, rif="base_v1", semi=(9, 10))
+    run("1-rumore", "base+rumore5", base + [f"rumore_{i}" for i in range(5)], rif="base_v1")
+    # 2. una famiglia nuova alla volta, poi tutte
     for k, p in NUOVE.items():
         run("2-aggiungi", f"base+{k}", base + [c for c in nuove if c.startswith(p)], rif="base_v1")
     run("2-aggiungi", "tutte_v2", tutte, rif="base_v1")
-    run("2-aggiungi", "tutte_v2_seed2", tutte, rif="tutte_v2", seed=8)
-    # 3. ablazione per famiglia e pesi temporali
-    fams = sorted({f for v in fam_of.values() for f in v} - {"altro"})
+    # 3. ablazione per famiglia (alcune famiglie piccole accorpate) e pesi temporali
+    accorpa = {"classifica": "classifica_motivazione", "motivazione": "classifica_motivazione",
+               "stat_tiri": "stile_tiri_angoli", "stat_angoli": "stile_tiri_angoli", "stat_stile": "stile_tiri_angoli"}
+    fam_abl = {c: {accorpa.get(f, f) for f in v} for c, v in fam_of.items()}
+    fams = sorted({f for v in fam_abl.values() for f in v} - {"altro", "categorie"})
     abl = {}
     for f in fams:
-        feats = [c for c in tutte if f not in fam_of[c]]
+        feats = [c for c in tutte if f not in fam_abl[c]]
         r = run("3-ablazione", f"tutte-{f}", feats, rif="tutte_v2")
         if r:
             abl[f] = r
@@ -373,13 +399,13 @@ def main():
     if solo_report:
         return report(R)
 
-    # 4a. rimozione greedy delle famiglie (prima quelle la cui rimozione migliora di più)
-    cand = sorted([f for f, r in abl.items() if r["delta"] <= TOL and r["stag_meglio"] >= 2],
+    # 4a. rimozione greedy delle famiglie la cui rimozione non peggiora (prima quelle che migliorano di più)
+    cand = sorted([f for f, r in abl.items() if r["delta"] <= 0 and r["stag_meglio"] >= 3],
                   key=lambda f: abl[f]["delta"])
     log(f"famiglie candidate alla rimozione: {[(f, round(abl[f]['delta'] * 1000, 2)) for f in cand]}")
     cur, cur_nome, tolte = list(tutte), "tutte_v2", []
     for f in cand:
-        feats = [c for c in cur if f not in fam_of[c]]
+        feats = [c for c in cur if f not in fam_abl[c]]
         if len(feats) == len(cur):
             continue
         nome = "rid-" + "-".join(tolte + [f])
@@ -391,10 +417,12 @@ def main():
     rid_nome = cur_nome
     # 4b. ridondanza dentro le famiglie: importanza per permutazione a gruppi
     imp = permutazione(ds, cur, None, R.rho)
-    print(imp.head(40).to_string(index=False))
+    print(imp.head(40).to_string(index=False), flush=True)
+    imp.to_csv(os.path.join(CACHE, "importanza_permutazione.csv"), index=False)
     cand_sets = {"sel_fin2": riduci_finestre(imp, 2, 0.0), "sel_fin1": riduci_finestre(imp, 1, 0.0),
                  "sel_fin2_s": riduci_finestre(imp, 2, 2e-5)}
-    best_nome, best_feats, best_val = rid_nome, cur, R.L[rid_nome].groupby("stagione").obj.mean().mean()
+    best_nome, best_feats = rid_nome, cur
+    best_val = R.L[rid_nome].groupby("stagione").obj.mean().mean()
     for nome, feats in cand_sets.items():
         feats = [c for c in cur if c in set(feats)]
         r = run("4-ridond", nome, feats, rif=rid_nome)
@@ -403,33 +431,33 @@ def main():
             best_nome, best_feats, best_val = nome, feats, r["media"]
     log(f"selezione_v2 = {best_nome} ({len(best_feats)} feature)")
     run("5-finale", "selezione_v2", best_feats, rif="tutte_v2")
-    # compatto: gruppi più importanti fino a ~50 colonne
+    # compatto: gruppi più importanti (tra quelli scelti) fino a ~50 colonne
     comp = []
-    imp_s = imp[imp.colonne.str.split(";").apply(lambda cs: any(c in set(best_feats) for c in cs))]
-    for cols in imp_s.colonne.str.split(";"):
+    for cols in imp.colonne.str.split(";"):
         if len(comp) >= 50:
             break
-        comp += [c for c in cols if c in set(best_feats)]
+        comp += [c for c in cols if c in set(best_feats) and c not in comp]
     for c in ("lega_cat", "paese_cat"):
         if c not in comp:
             comp.append(c)
     run("5-finale", "compatto_v2", comp, rif="selezione_v2")
-    # emivita sull'insieme scelto
-    for hl in (1, 2, 4):
-        run("5-emivita", f"selezione_v2_hl{hl}", best_feats, hl=hl, rif="selezione_v2")
     T = report(R)
-    hl_val = {None: T.loc[T.config == "selezione_v2", "media"].iloc[0]}
+    hl_val = {None: T.loc[T.config == "tutte_v2", "media"].iloc[0]}
     for hl in (1, 2, 4):
-        hl_val[hl] = T.loc[T.config == f"selezione_v2_hl{hl}", "media"].iloc[0]
+        hl_val[hl] = T.loc[T.config == f"tutte_v2_hl{hl}", "media"].iloc[0]
     hl_best = min(hl_val, key=hl_val.get)
+    if hl_best:
+        run("5-emivita", f"selezione_v2_hl{hl_best}", best_feats, hl=hl_best, rif="selezione_v2")
+        run("5-emivita", f"compatto_v2_hl{hl_best}", comp, hl=hl_best, rif="compatto_v2")
+        T = report(R)
     sets = {"base_v1": base, "tutte_v2": tutte, "selezione_v2": best_feats, "compatto_v2": comp}
     fn = os.path.join(C.DATA, "feature_sets.json")
     old = json.load(open(fn)) if os.path.exists(fn) else {}
     old.update(sets)
     json.dump(old, open(fn + ".tmp", "w"), indent=1)
     os.replace(fn + ".tmp", fn)
-    info = {"emivita_consigliata_anni": hl_best, "obiettivo_per_emivita": {str(k): v for k, v in hl_val.items()},
-            "rho_dc": R.rho, "famiglie_tolte": tolte, "configurazione_selezione": best_nome,
+    info = {"emivita_consigliata_anni": hl_best, "obiettivo_tutte_v2_per_emivita": {str(k): v for k, v in hl_val.items()},
+            "rho_dc": R.rho, "famiglie_tolte": tolte, "configurazione_selezione": best_nome, "semi": SEMI,
             "lightgbm": PAR, "alberi": ALBERI, "dimensioni": {k: len(v) for k, v in sets.items()}}
     json.dump(info, open(os.path.join(C.DATA, "feature_sets_info.json"), "w"), indent=1)
     log(f"scritto {fn}: " + ", ".join(f"{k}={len(v)}" for k, v in sets.items()) + f"; emivita consigliata {hl_best}")
