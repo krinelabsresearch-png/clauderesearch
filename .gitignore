@@ -5,3 +5,5 @@ analisi/pdf/cover.pdf
 
 # valuebet
 valuebet/cache/
+valuebet/ml/data/*.parquet
+valuebet/ml/preds/*.parquet
