@@ -1,0 +1,49 @@
+{
+ "emivita_consigliata_anni": null,
+ "obiettivo_tutte_v2_per_emivita": {
+  "None": 1.869979387864582,
+  "1": 1.8717966849738708,
+  "2": 1.8705224272890513,
+  "4": 1.8703092358568874
+ },
+ "rho_dc": -0.04277846027416989,
+ "famiglie_tolte": [],
+ "configurazione_selezione": "sel_fin1",
+ "semi": [
+  7,
+  8
+ ],
+ "lightgbm": {
+  "learning_rate": 0.05,
+  "num_leaves": 12,
+  "min_child_samples": 200,
+  "feature_fraction": 0.5,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "lambda_l2": 5.0,
+  "max_bin": 63,
+  "cat_smooth": 50,
+  "min_data_per_group": 200,
+  "num_threads": 2,
+  "verbose": -1,
+  "seed": 7,
+  "deterministic": true,
+  "force_col_wise": true
+ },
+ "lightgbm_poisson": {},
+ "lightgbm_1x2": {
+  "learning_rate": 0.02,
+  "min_child_samples": 400,
+  "lambda_l2": 20.0
+ },
+ "alberi": {
+  "pois": 250,
+  "cls": 200
+ },
+ "dimensioni": {
+  "base_v1": 265,
+  "tutte_v2": 372,
+  "selezione_v2": 185,
+  "compatto_v2": 52
+ }
+}
