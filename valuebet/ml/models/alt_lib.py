@@ -48,7 +48,7 @@ def parser(desc: str) -> argparse.ArgumentParser:
 
 def load(args):
     ds = C.load_data(rating=True, extra=args.extra or None)
-    feats = C.feature_list(ds, args.feature_set)
+    feats = list(dict.fromkeys(C.feature_list(ds, args.feature_set)))   # (lega_cat compare due volte nell'elenco di default)
     return ds, feats
 
 
