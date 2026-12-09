@@ -38,6 +38,9 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
 
 ## Note di avanzamento
 
+- 2026-12-09 ~12:40 UTC: FATTO riaddestramento A/B v2 (commit 0c998f6): preds/dixon_coles_v2 e ratings_v2 (1415-2627),
+  data/ratings_features_v2.parquet; hp quasi invariati (A: k 6->4; B: solo Elo ritoccato), guadagno ~1e-3.
+
 - 2026-12-09 12:25 UTC: secondo limite (reset 12:20) e riavvio container alle ~10:20 (uccisi ablazione e RF).
   Ripresi i subagenti feature (ablazione passo 3 finita) e modelli (RF da rilanciare). Avviato in parallelo il
   subagente Sonnet di riaddestramento A/B v2 (uscite dixon_coles_v2 / ratings_v2, hp in *_v2_hp.json).
