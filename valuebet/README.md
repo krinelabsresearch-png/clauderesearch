@@ -94,6 +94,31 @@ Pinnacle, sostituita da Betfair Exchange. Risultati principali (ROI a puntata fi
 4. Conclusione: con quote di chiusura il tennis non mostra un vantaggio sfruttabile su bet365; servirebbero quote di
    apertura e un riferimento Pinnacle in tempo reale.
 
+## Modelli statistici indipendenti (`ml/`)
+
+Obiettivo: una probabilità indipendente dal mercato, il più vicina possibile a Pinnacle senza margine, da usare
+insieme a Pinnacle per trovare value bet. Protocollo comune in `ml/PROTOCOLLO.md`, risultati completi in
+`ml/RISULTATI_MODELLI.md`.
+
+- **Dataset** (`ml/dataset.py`): 110.937 partite, 22 campionati, 2012/13–2026/27, circa 250 feature calcolate solo con
+  informazioni precedenti al calcio d'inizio. Le feature coprono forma, xG stimati dai tiri, classifica e obiettivi, riposo,
+  scontri diretti, arbitro (solo UK), livello del campionato, distanza della trasferta (`ml/geo.py`) e calendario.
+  Colonne spiegate in `ml/data/DIZIONARIO.md`.
+- **Modelli**, tutti sul risultato esatto (matrice dei punteggi 0–6, da cui 1X2 e over 2,5), walk-forward
+  2016/17–2026/27 con parametri tarati solo su 2014/15–2015/16:
+  - A `ml/models/dixon_coles.py`: Dixon-Coles dinamico (MAP gerarchico, una scala per paese, xG nei target)
+  - B `ml/models/ratings.py`: Elo + pi-rating + Glicko, logit ordinato e Poisson sui rating
+  - C `ml/models/gbm.py`: XGBoost (Poisson sui gol + classificatore 1X2) sulle feature del dataset
+  - riferimento `ml/models/motore_dc.py`: il Dixon-Coles usato finora dal motore, con lo stesso protocollo
+- **Valutazione** (`ml/evaluate.py`): log-loss, RPS, Brier, calibrazione, distanza da Pinnacle, combinazione con
+  Pinnacle, Diebold-Mariano, previsione del movimento apertura → chiusura.
+
+```bash
+python3 -m ml.dataset && python3 -m ml.geo && python3 -m ml.dataset   # dataset (geo serve per le distanze)
+python3 -m ml.models.dixon_coles ; python3 -m ml.models.ratings ; python3 -m ml.models.gbm [--rating]
+python3 -m ml.models.motore_dc ; python3 -m ml.evaluate
+```
+
 ## Comandi (dalla cartella `valuebet/`)
 
 ```bash
