@@ -26,12 +26,12 @@ import ml.common as C
 
 HP_PATH = os.path.join(L.HERE, "rf_model_hp.json")
 KINDS = {"rf": (RandomForestRegressor, RandomForestClassifier), "et": (ExtraTreesRegressor, ExtraTreesClassifier)}
-LEAVES_REG = [100, 300, 800]
-LEAVES_CLS = [100, 300, 800]
+LEAVES_REG = [50, 100, 300]
+LEAVES_CLS = [50, 100, 300]
 TUNE_FOLDS = ["1415_1", "1516_1", "1617_1", "1718_1"]
-N_TUNE, N_FINAL = 100, 250
+N_TUNE, N_FINAL = 80, 150   # (la versione base rf.parquet usava 100 / 250 alberi e max_samples 0.6)
 MAX_FEAT = 0.33
-MAX_SAMPLES = 0.6
+MAX_SAMPLES = 0.4
 
 
 def matrix(ds, feats):

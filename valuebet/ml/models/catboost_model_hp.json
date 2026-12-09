@@ -15,5 +15,24 @@
   "extra": [],
   "loss_senza_squadre": 2.7912502387161116,
   "loss_con_squadre": 2.7910784953145265
+ },
+ "ac3c11fa": {
+  "cfg": {
+   "depth": 4,
+   "learning_rate": 0.03,
+   "l2_leaf_reg": 10
+  },
+  "iters": {
+   "h": 447,
+   "a": 334,
+   "c": 475
+  },
+  "teams": false,
+  "feature_set": "selezione_v2",
+  "extra": [
+   "features_v2.parquet"
+  ],
+  "loss_senza_squadre": 2.7892648474991506,
+  "loss_con_squadre": 2.7898843829403344
  }
 }

@@ -28,6 +28,8 @@ CATS = ["lega_cat", "paese_cat"]
 TEAM_CATS = ["team_h", "team_a"]
 TUNE_FOLDS = ["1415_1", "1516_1", "1617_1", "1718_1"]
 GRID = [dict(depth=d, learning_rate=0.03, l2_leaf_reg=l2) for d, l2 in ((4, 3), (4, 10), (6, 3), (6, 10), (8, 10))]
+if os.environ.get("CB_LIGHT"):   # ricontrollo leggero (nuovi insiemi di feature): solo le due configurazioni migliori della prima taratura
+    GRID = [dict(depth=d, learning_rate=0.03, l2_leaf_reg=10) for d in (4, 6)]
 ES_CACHE = os.path.join(L.CACHE, "catboost_es.json")   # risultati early stopping per (feature-set, cfg, squadre): resume
 
 
