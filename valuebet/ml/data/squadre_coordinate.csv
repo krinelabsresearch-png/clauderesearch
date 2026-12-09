@@ -1,0 +1,623 @@
+paese,squadra,citta,lat,lon
+BEL,Anderlecht,Anderlecht,50.83619,4.31454
+BEL,Antwerp,Antwerp,51.22047,4.40026
+BEL,Beerschot VA,Antwerp,51.22047,4.40026
+BEL,Bergen,Mons,50.45413,3.95229
+BEL,Beveren,Beveren,51.21187,4.25633
+BEL,Cercle Brugge,Bruges,51.20892,3.22424
+BEL,Charleroi,Charleroi,50.41136,4.44448
+BEL,Club Brugge,Bruges,51.20892,3.22424
+BEL,Dender,Denderleeuw,50.88506,4.07601
+BEL,Eupen,Eupen,50.6279,6.03647
+BEL,Genk,Genk,50.965,5.50082
+BEL,Gent,Ghent,51.05,3.71667
+BEL,Germinal,Antwerp,51.22047,4.40026
+BEL,Kortrijk,Kortrijk,50.82803,3.26487
+BEL,Lierse,Lier,51.13128,4.57041
+BEL,Lokeren,Lokeren,51.10364,3.99339
+BEL,Lommel SK,Lommel,51.23074,5.31349
+BEL,Mechelen,Mechelen,51.02574,4.47762
+BEL,Mouscron,Mouscron,50.74497,3.20639
+BEL,Mouscron-Peruwelz,Mouscron,50.74497,3.20639
+BEL,Oostende,Ostend,51.21551,2.927
+BEL,Oud-Heverlee Leuven,Leuven,50.87959,4.70093
+BEL,RAAL La Louviere,La Louvière,50.48657,4.18785
+BEL,RWD Molenbeek,Molenbeek-Saint-Jean,50.8499,4.31248
+BEL,Seraing,Seraing,50.58362,5.50115
+BEL,St Truiden,Sint-Truiden,50.81679,5.18647
+BEL,St. Gilloise,Saint-Gilles,50.82763,4.34389
+BEL,Standard,Liège,50.63373,5.56749
+BEL,Waasland-Beveren,Beveren,51.21187,4.25633
+BEL,Waregem,Waregem,50.88898,3.42756
+BEL,Westerlo,Westerlo,51.09049,4.91544
+ENG,AFC Wimbledon,Wimbledon,51.42212,-0.20805
+ENG,Accrington,Accrington,53.75379,-2.35863
+ENG,Aldershot,Aldershot,51.24827,-0.76389
+ENG,Alfreton Town,Alfreton,53.09766,-1.38376
+ENG,Altrincham,Altrincham,53.38752,-2.34848
+ENG,Arsenal,London,51.50853,-0.12574
+ENG,Aston Villa,Birmingham,52.48142,-1.89983
+ENG,Barnet,Barnet,51.65,-0.2
+ENG,Barnsley,Barnsley,53.55,-1.48333
+ENG,Barrow,Barrow in Furness,54.11094,-3.22758
+ENG,Birmingham,Birmingham,52.48142,-1.89983
+ENG,Blackburn,Blackburn,53.75,-2.48333
+ENG,Blackpool,Blackpool,53.81667,-3.05
+ENG,Bolton,Bolton,53.58333,-2.43333
+ENG,Boreham Wood,Borehamwood,51.65468,-0.27762
+ENG,Boston Utd,Boston,52.97633,-0.02664
+ENG,Bournemouth,Bournemouth,50.72048,-1.8795
+ENG,Brackley Town,Brackley,52.03333,-1.15
+ENG,Bradford,Bradford,53.79391,-1.75206
+ENG,Braintree Town,Braintree,51.87819,0.55292
+ENG,Brentford,Brentford,51.48619,-0.3083
+ENG,Brighton,Brighton,50.82838,-0.13947
+ENG,Bristol City,Bristol,51.45523,-2.59665
+ENG,Bristol Rvs,Bristol,51.45523,-2.59665
+ENG,Bromley,Bromley,51.40606,0.01519
+ENG,Burnley,Burnley,53.8,-2.23333
+ENG,Burton,Burton-on-Trent,52.80728,-1.64263
+ENG,Bury,Bury,53.6,-2.3
+ENG,Cambridge,Cambridge,52.2,0.11667
+ENG,Cardiff,Cardiff,51.48,-3.18
+ENG,Carlisle,Carlisle,54.8951,-2.9382
+ENG,Charlton,Charlton,51.485,0.04032
+ENG,Chelsea,London,51.50853,-0.12574
+ENG,Cheltenham,Cheltenham,51.90006,-2.07972
+ENG,Chester,Chesterfield,53.25,-1.41667
+ENG,Chesterfield,Chesterfield,53.25,-1.41667
+ENG,Chorley,Chorley,53.65,-2.61667
+ENG,Colchester,Colchester,51.88921,0.90421
+ENG,Coventry,Coventry,52.40656,-1.51217
+ENG,Crawley Town,Crawley,51.11303,-0.18312
+ENG,Crewe,Crewe,53.09787,-2.44161
+ENG,Crystal Palace,Croydon,51.38333,-0.1
+ENG,Dag and Red,Dagenham,51.55,0.16667
+ENG,Dartford,Dartford,51.44657,0.21423
+ENG,Derby,Derby,52.92277,-1.47663
+ENG,Doncaster,Doncaster,53.52285,-1.13116
+ENG,Dorking,Dorking,51.23228,-0.3338
+ENG,Dover Athletic,Dover,51.12598,1.31257
+ENG,Eastleigh,Eastleigh,50.96667,-1.35
+ENG,Ebbsfleet,Northfleet,51.44633,0.32551
+ENG,Everton,Liverpool,53.41058,-2.97794
+ENG,Exeter,Exeter,50.7236,-3.52751
+ENG,Fleetwood Town,Fleetwood,53.92527,-3.01085
+ENG,Forest Green,Nailsworth,51.69382,-2.2199
+ENG,Fulham,Fulham,51.48026,-0.1993
+ENG,Fylde,Kirkham,53.78244,-2.87189
+ENG,Gateshead,Gateshead,54.96209,-1.60168
+ENG,Gillingham,Gillingham,51.38914,0.54863
+ENG,Grimsby,Grimsby,53.56539,-0.07553
+ENG,Guiseley,Guiseley,53.87561,-1.71232
+ENG,Halifax,Halifax,53.71667,-1.85
+ENG,Harrogate,Harrogate,53.99078,-1.5373
+ENG,Hartlepool,Hartlepool,54.68554,-1.21028
+ENG,Havant & Waterlooville,Havant,50.8567,-0.98559
+ENG,Hereford,Hereford,52.05684,-2.71482
+ENG,Hornchurch,Hornchurch,51.55685,0.21664
+ENG,Huddersfield,Huddersfield,53.64904,-1.78416
+ENG,Hull,Hull,53.7446,-0.33525
+ENG,Hyde United,Hyde,53.45131,-2.07943
+ENG,Ipswich,Ipswich,52.05917,1.15545
+ENG,Kidderminster,Kidderminster,52.38819,-2.25
+ENG,King's Lynn,King's Lynn,52.754,0.398
+ENG,Leeds,Leeds,53.79648,-1.54785
+ENG,Leicester,Leicester,52.6386,-1.13169
+ENG,Leyton Orient,Leytonstone,51.56856,0.00768
+ENG,Lincoln,Lincoln,53.22683,-0.53792
+ENG,Liverpool,Liverpool,53.41058,-2.97794
+ENG,Luton,Luton,51.87967,-0.41748
+ENG,Macclesfield,Macclesfield,53.26023,-2.12564
+ENG,Maidenhead,Maidenhead,51.52279,-0.71986
+ENG,Maidstone,Maidstone,51.26667,0.51667
+ENG,Man City,Manchester,53.48095,-2.23743
+ENG,Man United,Manchester,53.48095,-2.23743
+ENG,Mansfield,Mansfield,53.13333,-1.2
+ENG,Middlesbrough,Middlesbrough,54.57623,-1.23483
+ENG,Millwall,Bermondsey,51.49794,-0.06607
+ENG,Milton Keynes Dons,Milton Keynes,52.04172,-0.75583
+ENG,Morecambe,Morecambe,54.06835,-2.86108
+ENG,Newcastle,Newcastle upon Tyne,54.97328,-1.61396
+ENG,Newport County,Newport,51.58774,-2.99835
+ENG,North Ferriby,North Ferriby,53.72124,-0.5052
+ENG,Northampton,Northampton,52.25,-0.88333
+ENG,Norwich,Norwich,52.62783,1.29834
+ENG,Nott'm Forest,Nottingham,52.9536,-1.15047
+ENG,Notts County,Nottingham,52.9536,-1.15047
+ENG,Nuneaton Town,Nuneaton,52.52323,-1.46523
+ENG,Oldham,Oldham,53.54051,-2.1183
+ENG,Oxford,Oxford,51.75222,-1.25596
+ENG,Oxford City,Oxford,51.75222,-1.25596
+ENG,Peterboro,Peterborough,52.57364,-0.24777
+ENG,Plymouth,Plymouth,50.37153,-4.14305
+ENG,Port Vale,Burslem,53.04476,-2.19704
+ENG,Portsmouth,Portsmouth,50.79899,-1.09125
+ENG,Preston,Preston,53.76282,-2.70452
+ENG,QPR,Shepherd's Bush Green,51.50672,-0.22584
+ENG,Reading,Reading,51.45625,-0.97113
+ENG,Rochdale,Rochdale,53.61766,-2.1552
+ENG,Rotherham,Rotherham,53.43012,-1.35678
+ENG,Salford,Salford,53.48771,-2.29042
+ENG,Salisbury,Salisbury,51.06931,-1.79569
+ENG,Scunthorpe,Scunthorpe,53.57905,-0.65437
+ENG,Sheffield United,Sheffield,53.38297,-1.4659
+ENG,Sheffield Weds,Sheffield,53.38297,-1.4659
+ENG,Shrewsbury,Shrewsbury,52.71009,-2.75208
+ENG,Solihull,Solihull,52.41426,-1.78094
+ENG,Southampton,Southampton,50.90395,-1.40428
+ENG,Southend,Southend-on-Sea,51.53782,0.71433
+ENG,Southport,Southport,53.64581,-3.01008
+ENG,Stevenage,Stevenage,51.90224,-0.20256
+ENG,Stockport,Stockport,53.40979,-2.15761
+ENG,Stoke,Stoke-on-Trent,53.00415,-2.18538
+ENG,Sunderland,Sunderland,54.90465,-1.38222
+ENG,Sutton,Sutton,51.35,-0.2
+ENG,Swansea,Swansea,51.62079,-3.94323
+ENG,Swindon,Swindon,51.55797,-1.78116
+ENG,Tamworth,Tamworth,52.63399,-1.69587
+ENG,Telford United,Telford,52.67659,-2.44926
+ENG,Torquay,Torquay,50.46198,-3.52522
+ENG,Tottenham,Tottenham,51.60373,-0.06794
+ENG,Tranmere,Birkenhead,53.39337,-3.01479
+ENG,Truro,Truro,50.26526,-5.05436
+ENG,Walsall,Walsall,52.58528,-1.98396
+ENG,Watford,Watford,51.65531,-0.39602
+ENG,Wealdstone,Ruislip,51.57344,-0.42341
+ENG,Welling United,Wellingborough,52.30273,-0.69446
+ENG,West Brom,West Bromwich,52.51868,-1.9945
+ENG,West Ham,London Stratford,51.539,-0.017
+ENG,Weymouth,Weymouth,50.61448,-2.45991
+ENG,Wigan,Wigan,53.54296,-2.63706
+ENG,Woking,Woking,51.31903,-0.55893
+ENG,Wolves,Wolverhampton,52.58547,-2.12296
+ENG,Worthing,Worthing,50.81795,-0.37538
+ENG,Wrexham,Wrexham,53.04664,-2.99132
+ENG,Wycombe,High Wycombe,51.62907,-0.74934
+ENG,Yeovil,Yeovil,50.94159,-2.63211
+ENG,York,York,53.95763,-1.08271
+ESP,Alaves,Vitoria-Gasteiz,42.84998,-2.67268
+ESP,Albacete,Albacete,38.99424,-1.85643
+ESP,Alcorcon,Alcorcón,40.34582,-3.82487
+ESP,Almeria,Almería,36.83814,-2.45974
+ESP,Amorebieta,Amorebieta,43.21667,-2.73333
+ESP,Andorra,Andorra,40.97655,-0.44721
+ESP,Ath Bilbao,Bilbao,43.26271,-2.92528
+ESP,Ath Bilbao B,Bilbao,43.26271,-2.92528
+ESP,Ath Madrid,Madrid,40.4165,-3.70256
+ESP,Barcelona,Barcelona,41.38879,2.15899
+ESP,Barcelona B,Barcelona,41.38879,2.15899
+ESP,Betis,Seville,37.38283,-5.97317
+ESP,Burgos,Burgos,42.34106,-3.70184
+ESP,Cadiz,Cadiz,36.52672,-6.2891
+ESP,Cartagena,Cartagena,37.60197,-0.98397
+ESP,Castellon,Castellón Aerodrome,39.99902,0.02618
+ESP,Celta,Vigo,42.23282,-8.72264
+ESP,Celta B,Vigo,42.23282,-8.72264
+ESP,Ceuta,Ceuta,35.88919,-5.32042
+ESP,Cordoba,Córdoba,37.89155,-4.77275
+ESP,Cultural Leonesa,León,42.60003,-5.57032
+ESP,Eibar,Eibar,43.18493,-2.47158
+ESP,Elche,Elche,38.26218,-0.70107
+ESP,Eldense,Elda,38.47783,-0.79157
+ESP,Espanol,Barcelona,41.38879,2.15899
+ESP,Extremadura UD,Almendralejo,38.68316,-6.40747
+ESP,Ferrol,Ferrol,43.48451,-8.23293
+ESP,Fuenlabrada,Fuenlabrada,40.28419,-3.79415
+ESP,Getafe,Getafe,40.30571,-3.73295
+ESP,Gimnastic,Tarragona,41.11905,1.24544
+ESP,Girona,Girona,41.98311,2.82493
+ESP,Granada,Granada,37.18817,-3.60667
+ESP,Guadalajara,Guadalajara,40.62862,-3.16185
+ESP,Hercules,Alicante,38.34517,-0.48149
+ESP,Huesca,Huesca,42.13615,-0.4087
+ESP,Ibiza,Ibiza,38.97436,1.40007
+ESP,Jaen,Jaén,37.76922,-3.79028
+ESP,La Coruna,A Coruña,43.37135,-8.396
+ESP,Las Palmas,Las Palmas de Gran Canaria,28.10178,-15.41573
+ESP,Leganes,Leganés,40.32718,-3.7635
+ESP,Leonesa,León,42.60003,-5.57032
+ESP,Levante,Valencia,39.47,-0.376
+ESP,Llagostera,Llagostera,41.82688,2.89365
+ESP,Logrones,Logroño,42.46615,-2.45115
+ESP,Lorca,Lorca,37.67119,-1.7017
+ESP,Lugo,Lugo,43.00992,-7.55602
+ESP,Malaga,Málaga,36.72016,-4.42034
+ESP,Mallorca,Palma,39.56939,2.65024
+ESP,Mirandes,Miranda de Ebro,42.6865,-2.94695
+ESP,Murcia,Murcia,37.98704,-1.13004
+ESP,Numancia,Soria,41.76401,-2.46883
+ESP,Osasuna,Pamplona,42.81687,-1.64323
+ESP,Oviedo,Oviedo,43.36029,-5.84476
+ESP,Ponferradina,Ponferrada,42.546,-6.598
+ESP,Rayo Majadahonda,Majadahonda,40.47353,-3.87182
+ESP,Real Madrid,Madrid,40.4165,-3.70256
+ESP,Real Madrid B,Madrid,40.4165,-3.70256
+ESP,Recreativo,Huelva,37.26638,-6.94004
+ESP,Reus Deportiu,Reus,41.15612,1.10687
+ESP,Sabadell,Sabadell,41.54329,2.10942
+ESP,Santander,Santander,43.46589,-3.80493
+ESP,Sevilla,Seville,37.38283,-5.97317
+ESP,Sevilla B,Seville,37.38283,-5.97317
+ESP,Sociedad,San Sebastián de los Reyes,40.55555,-3.62733
+ESP,Sociedad B,San Sebastián de los Reyes,40.55555,-3.62733
+ESP,Sp Gijon,Gijón,43.53573,-5.66152
+ESP,Tenerife,Santa Cruz de Tenerife,28.46824,-16.25462
+ESP,UCAM Murcia,Murcia,37.98704,-1.13004
+ESP,Valencia,Valencia,39.47391,-0.37966
+ESP,Valladolid,Valladolid,41.65541,-4.72353
+ESP,Vallecano,Madrid,40.4165,-3.70256
+ESP,Villarreal,Villarreal de Huerva,41.19034,-1.28983
+ESP,Villarreal B,Villarreal de Huerva,41.19034,-1.28983
+ESP,Xerez,Jerez de la Frontera,36.686,-6.137
+ESP,Zaragoza,Zaragoza,41.65606,-0.87734
+FRA,Ajaccio,Ajaccio,41.91886,8.73812
+FRA,Ajaccio GFCO,Ajaccio,41.91886,8.73812
+FRA,Amiens,Amiens,49.9,2.3
+FRA,Angers,Angers,47.47156,-0.55202
+FRA,Annecy,Annecy,45.90878,6.12565
+FRA,Arles,Arles,43.67681,4.63031
+FRA,Auxerre,Auxerre,47.7996,3.57033
+FRA,Bastia,Bastia,42.70219,9.45123
+FRA,Beziers,Béziers,43.34122,3.21402
+FRA,Bordeaux,Bordeaux,44.84124,-0.58046
+FRA,Boulogne,Boulogne-sur-Mer,50.72485,1.61373
+FRA,Bourg Peronnas,Bourg-en-Bresse,46.20574,5.2258
+FRA,Brest,Brest,48.39029,-4.48628
+FRA,CA Bastia,Bastia,42.70219,9.45123
+FRA,Caen,Caen,49.18585,-0.35912
+FRA,Chambly,Chambly,49.16667,2.25
+FRA,Chateauroux,Châteauroux,46.81248,1.69362
+FRA,Clermont,Clermont-Ferrand,45.77969,3.08682
+FRA,Concarneau,Concarneau,47.87536,-3.91896
+FRA,Creteil,Créteil,48.79266,2.46569
+FRA,Dijon,Dijon,47.31344,5.01391
+FRA,Dunkerque,Dunkerque-Les Moëres,51.041,2.55
+FRA,Evian Thonon Gaillard,Thonon-les-Bains,46.37049,6.47985
+FRA,Grenoble,Grenoble,45.17869,5.71479
+FRA,Guingamp,Guingamp,48.56259,-3.15289
+FRA,Istres,Istres,43.51345,4.98747
+FRA,Laval,Laval,48.07247,-0.77019
+FRA,Le Havre,Le Havre,49.49346,0.10785
+FRA,Le Mans,Le Mans,48.0021,0.20251
+FRA,Lens,Lens,50.43302,2.82791
+FRA,Lille,Lille,50.63391,3.05512
+FRA,Lorient,Lorient,47.74817,-3.37177
+FRA,Lyon,Lyon,45.74906,4.84789
+FRA,Marseille,Marseille,43.29695,5.38107
+FRA,Martigues,Martigues,43.40735,5.05526
+FRA,Metz,Metz,49.11911,6.17269
+FRA,Monaco,Monaco,43.738,7.425
+FRA,Montpellier,Montpellier,43.61093,3.87635
+FRA,Nancy,Nancy,48.68439,6.18496
+FRA,Nantes,Nantes,47.21725,-1.55336
+FRA,Nice,Nice,43.70313,7.26608
+FRA,Nimes,Nîmes,43.83665,4.35788
+FRA,Niort,Niort,46.32313,-0.45877
+FRA,Orleans,Orléans,47.90248,1.90407
+FRA,Paris FC,Paris,48.85341,2.3488
+FRA,Paris SG,Paris,48.85341,2.3488
+FRA,Pau FC,Pau,43.31117,-0.35583
+FRA,Quevilly Rouen,Rouen,49.44313,1.09932
+FRA,Red Star,Saint-Ouen,48.90654,2.33339
+FRA,Reims,Reims,49.26526,4.02853
+FRA,Rennes,Rennes,48.11109,-1.67431
+FRA,Rodez,Rodez,44.35258,2.57338
+FRA,Sedan,Sedan,49.70187,4.94028
+FRA,Sochaux,Montbéliard,47.50957,6.79823
+FRA,St Etienne,Saint-Etienne,45.43389,4.39
+FRA,Strasbourg,Strasbourg,48.58392,7.74553
+FRA,Toulouse,Toulouse,43.60426,1.44367
+FRA,Tours,Tours,47.39484,0.70398
+FRA,Troyes,Troyes,48.30073,4.08524
+FRA,Valenciennes,Valenciennes,50.35909,3.52506
+GER,Aalen,Aalen,48.83777,10.0933
+GER,Augsburg,Augsburg,48.37154,10.89851
+GER,Bayern Munich,Munich,48.13743,11.57549
+GER,Bielefeld,Bielefeld,52.03333,8.53333
+GER,Bochum,Bochum,51.48165,7.21648
+GER,Braunschweig,Braunschweig,52.26594,10.52673
+GER,Cottbus,Cottbus,51.75769,14.32888
+GER,Darmstadt,Darmstadt,49.87167,8.65027
+GER,Dortmund,Dortmund,51.51494,7.466
+GER,Dresden,Dresden,51.05089,13.73832
+GER,Duisburg,Duisburg,51.43247,6.76516
+GER,Ein Frankfurt,Frankfurt am Main,50.11552,8.68417
+GER,Elversberg,Spiesen-Elversberg,49.31667,7.13333
+GER,Erzgebirge Aue,Aue,50.59034,12.70657
+GER,FC Koln,Cologne,50.93333,6.95
+GER,Fortuna Dusseldorf,Düsseldorf,51.22319,6.77927
+GER,Frankfurt FSV,Frankfurt am Main,50.11552,8.68417
+GER,Freiburg,Freiburg im Breisgau,47.9959,7.85222
+GER,Greuther Furth,Fürth,49.47593,10.98856
+GER,Hamburg,Hamburg,53.55073,9.99302
+GER,Hannover,Hanover,52.37052,9.73322
+GER,Hansa Rostock,Rostock,54.0887,12.14049
+GER,Heidenheim,Heidenheim,48.67798,10.15162
+GER,Hertha,Berlin,52.52437,13.41053
+GER,Hoffenheim,Sinsheim,49.2529,8.87867
+GER,Holstein Kiel,Kiel,54.32133,10.13489
+GER,Ingolstadt,Ingolstadt,48.76508,11.42372
+GER,Kaiserslautern,Kaiserslautern,49.443,7.77161
+GER,Karlsruhe,Karlsruhe,49.00937,8.40444
+GER,Leverkusen,Leverkusen,51.0303,6.98432
+GER,M'gladbach,Mönchengladbach,51.18539,6.44172
+GER,Magdeburg,Magdeburg,52.13129,11.63189
+GER,Mainz,Mainz,49.98185,8.28008
+GER,Munich 1860,Munich,48.13743,11.57549
+GER,Nurnberg,Nuremberg,49.45421,11.07752
+GER,Osnabruck,Osnabrück,52.27411,8.05056
+GER,Paderborn,Paderborn,51.71905,8.75439
+GER,Preußen Münster,Münster,51.96236,7.62571
+GER,RB Leipzig,Leipzig,51.33962,12.37129
+GER,Regensburg,Regensburg,49.01513,12.10161
+GER,Sandhausen,Sandhausen,49.34278,8.65917
+GER,Schalke 04,Gelsenkirchen,51.50508,7.09654
+GER,St Pauli,Hamburg,53.55073,9.99302
+GER,Stuttgart,Stuttgart,48.78232,9.17702
+GER,Ulm,Ulm,48.39841,9.99155
+GER,Union Berlin,Berlin,52.52437,13.41053
+GER,Wehen,Wiesbaden,50.08601,8.24435
+GER,Werder Bremen,Bremen,53.07582,8.80717
+GER,Wolfsburg,Wolfsburg,52.4236,10.77597
+GER,Wurzburger Kickers,Würzburg,49.79391,9.95121
+GRE,AEK,Athens,37.98376,23.72784
+GRE,Apollon,Athens,37.98376,23.72784
+GRE,Aris,Thessaloniki,40.64072,22.93493
+GRE,Asteras Tripolis,Tripoli,37.50959,22.37883
+GRE,Athens Kallithea,Kallithea,37.95,23.7
+GRE,Atromitos,Peristeri,38.01539,23.69187
+GRE,Ergotelis,Heraklion,35.32787,25.14341
+GRE,Giannina,Ioannina,39.66341,20.85187
+GRE,Ionikos,Nikaia,37.96667,23.65
+GRE,Iraklis,Thessaloniki,40.64072,22.93493
+GRE,Kalamata,Kalamata,37.03913,22.11265
+GRE,Kallonis,Kalloní,39.23318,26.20724
+GRE,Kerkyra,Corfu,39.59828,19.85231
+GRE,Kifisia,Kifissia,38.07438,23.81106
+GRE,Lamia,Lamia,38.89947,22.4335
+GRE,Larisa,Larissa,39.62847,22.42112
+GRE,Levadeiakos,Livadeia,38.43616,22.87665
+GRE,Niki Volos,Volos,39.36923,22.94769
+GRE,OFI,Heraklion,35.32787,25.14341
+GRE,OFI Crete,Heraklion,35.32787,25.14341
+GRE,Olympiakos,Piraeus,37.94203,23.64619
+GRE,PAOK,Thessaloniki,40.64072,22.93493
+GRE,Panathinaikos,Athens,37.98376,23.72784
+GRE,Panetolikos,Agrinio,38.62139,21.40778
+GRE,Panionios,Néa Smýrni,37.94504,23.71416
+GRE,Panserraikos,Serres,41.08499,23.54757
+GRE,Panthrakikos,Komotini,41.11758,25.40587
+GRE,Platanias,Chania,35.51124,24.02921
+GRE,Veria,Veria,40.524,22.202
+GRE,Volos NFC,Volos,39.36923,22.94769
+GRE,Xanthi,Xánthi,41.13488,24.888
+ITA,Alessandria,Alessandria,44.90924,8.61007
+ITA,Arezzo,Arezzo,43.46276,11.88068
+ITA,Ascoli,Ascoli Piceno,42.85351,13.57395
+ITA,Atalanta,Bergamo,45.69601,9.66721
+ITA,Avellino,Avellino,40.91494,14.79103
+ITA,Bari,Bari,41.12066,16.86982
+ITA,Benevento,Benevento,41.1307,14.77816
+ITA,Bologna,Bologna,44.49381,11.33875
+ITA,Brescia,Brescia,45.53558,10.21472
+ITA,Cagliari,Cagliari,39.23054,9.11917
+ITA,Carpi,Carpi,44.78237,10.8777
+ITA,Carrarese,Carrara,44.07926,10.09789
+ITA,Catania,Catania,37.49223,15.07041
+ITA,Catanzaro,Catanzaro,38.88247,16.60086
+ITA,Cesena,Cesena,44.1391,12.24315
+ITA,Chievo,Verona,45.43854,10.9938
+ITA,Cittadella,Cittadella,45.64523,11.78453
+ITA,Como,Como,45.80819,9.0832
+ITA,Cosenza,Cosenza,39.2989,16.25307
+ITA,Cremonese,Cremona,45.13325,10.02129
+ITA,Crotone,Crotone,39.08077,17.12764
+ITA,Empoli,Empoli,43.71795,10.94758
+ITA,FeralpiSalo,Salò,45.60685,10.5205
+ITA,Fiorentina,Florence,43.77925,11.24626
+ITA,Foggia,Foggia,41.45845,15.55188
+ITA,Frosinone,Frosinone,41.63976,13.34109
+ITA,Genoa,Genoa,44.40478,8.94439
+ITA,Grosseto,Grosseto,42.76296,11.10941
+ITA,Inter,Milan,45.46427,9.18951
+ITA,Juve Stabia,Castellammare di Stabia,40.70211,14.48685
+ITA,Juventus,Turin,45.07049,7.68682
+ITA,Latina,Latina,41.46614,12.9043
+ITA,Lazio,Rome,41.89193,12.51133
+ITA,Lecce,Lecce,40.35481,18.17244
+ITA,Lecco,Lecco,45.85589,9.39704
+ITA,Livorno,Livorno,43.54427,10.32615
+ITA,Mantova,Mantova,45.157,10.791
+ITA,Milan,Milan,45.46427,9.18951
+ITA,Modena,Modena,44.64783,10.92539
+ITA,Monza,Monza,45.58005,9.27246
+ITA,Napoli,Naples,40.85216,14.26811
+ITA,Novara,Novara,45.44694,8.62118
+ITA,Padova,Padua,45.40797,11.88586
+ITA,Palermo,Palermo,38.1166,13.3636
+ITA,Parma,Parma,44.79935,10.32618
+ITA,Perugia,Perugia,43.1122,12.38878
+ITA,Pescara,Pescara,42.4584,14.20283
+ITA,Pisa,Pisa,43.70853,10.4036
+ITA,Pordenone,Pordenone,45.95689,12.66051
+ITA,Pro Vercelli,Vercelli,45.32163,8.41989
+ITA,Reggiana,Reggio Emilia,44.69825,10.63125
+ITA,Reggina,Reggio Calabria,38.11047,15.66129
+ITA,Roma,Rome,41.89193,12.51133
+ITA,Salernitana,Salerno,40.67545,14.79328
+ITA,Sampdoria,Genoa,44.40478,8.94439
+ITA,Sassuolo,Sassuolo,44.5432,10.7848
+ITA,Siena,Siena,43.31822,11.33064
+ITA,Spal,Ferrara,44.83804,11.62057
+ITA,Spezia,La Spezia,44.103,9.82375
+ITA,Sudtirol,Bolzano,46.49067,11.33982
+ITA,Ternana,Terni,42.563,12.643
+ITA,Torino,Turin,45.07049,7.68682
+ITA,Trapani,Trapani,38.0176,12.53617
+ITA,Udinese,Udine,46.0693,13.23715
+ITA,Varese,Varese,45.82058,8.82511
+ITA,Venezia,Venice,45.43713,12.33265
+ITA,Verona,Verona,45.43854,10.9938
+ITA,Vicenza,Vicenza,45.54672,11.5475
+ITA,Virtus Entella,Chiavari,44.31771,9.32241
+ITA,Virtus Lanciano,Lanciano,42.22718,14.39024
+NED,AZ Alkmaar,Alkmaar,52.63167,4.74861
+NED,Ajax,Amsterdam,52.37403,4.88969
+NED,Almere City,Almere Stad,52.37025,5.21413
+NED,Cambuur,Leeuwarden,53.20271,5.80973
+NED,Den Haag,The Hague,52.07667,4.29861
+NED,Dordrecht,Dordrecht,51.81,4.67361
+NED,Excelsior,Rotterdam,51.9225,4.47917
+NED,FC Emmen,Emmen,52.77917,6.90694
+NED,Feyenoord,Rotterdam,51.9225,4.47917
+NED,For Sittard,Sittard,50.99833,5.86944
+NED,Go Ahead Eagles,Deventer,52.255,6.16389
+NED,Graafschap,Doetinchem,51.965,6.28889
+NED,Groningen,Groningen,53.21917,6.56667
+NED,Heerenveen,Heerenveen,52.95929,5.91854
+NED,Heracles,Almelo,52.35667,6.6625
+NED,NAC Breda,Breda,51.58656,4.77596
+NED,Nijmegen,Nijmegen,51.8425,5.85278
+NED,PSV Eindhoven,Eindhoven,51.44083,5.47778
+NED,Roda,Kerkrade,50.86583,6.0625
+NED,Sparta Rotterdam,Rotterdam,51.9225,4.47917
+NED,Telstar,Velsen-Noord,52.47167,4.64722
+NED,Twente,Enschede,52.21833,6.89583
+NED,Utrecht,Utrecht,52.09083,5.12222
+NED,VVV Venlo,Venlo,51.37,6.16806
+NED,Vitesse,Arnhem,51.98,5.91111
+NED,Volendam,Volendam,52.495,5.07083
+NED,Waalwijk,Waalwijk,51.6825,5.07083
+NED,Willem II,Tilburg,51.55551,5.0913
+NED,Zwolle,Zwolle,52.5125,6.09444
+POR,AVS,Vila das Aves,41.37,-8.41
+POR,Academica,Coimbra,40.20686,-8.41996
+POR,Academico Viseu,Viseu,40.66165,-7.90905
+POR,Alverca,Alverca do Ribatejo,38.89898,-9.03864
+POR,Arouca,Arouca,40.93057,-8.24488
+POR,Aves,Vila das Aves,41.37,-8.41
+POR,Beira Mar,Aveiro,40.64575,-8.64643
+POR,Belenenses,Lisbon,38.72509,-9.1498
+POR,Benfica,Lisbon,38.72509,-9.1498
+POR,Boavista,Porto,41.1485,-8.61097
+POR,Casa Pia,Lisbon,38.72509,-9.1498
+POR,Chaves,Chaves,41.74019,-7.46879
+POR,Estoril,Estoril,38.70571,-9.39773
+POR,Estrela,Amadora,38.75382,-9.23083
+POR,Famalicao,Vila Nova de Famalicão,41.40797,-8.51978
+POR,Farense,Faro,37.01869,-7.92716
+POR,Feirense,Santa Maria da Feira,40.92726,-8.54839
+POR,Gil Vicente,Barcelos,41.53174,-8.61843
+POR,Guimaraes,Guimarães,41.44443,-8.29619
+POR,Maritimo,Funchal,32.66568,-16.92547
+POR,Moreirense,Moreira de Conegos,41.3868,-8.3394
+POR,Nacional,Funchal,32.66568,-16.92547
+POR,Olhanense,Olhão,37.0286,-7.8411
+POR,Pacos Ferreira,Paços de Ferreira,41.27657,-8.37617
+POR,Penafiel,Penafiel,41.20835,-8.28285
+POR,Portimonense,Portimão,37.13856,-8.53775
+POR,Porto,Porto,41.1485,-8.61097
+POR,Rio Ave,Vila do Conde,41.35326,-8.74516
+POR,Santa Clara,Ponta Delgada,37.73952,-25.66874
+POR,Setubal,Setúbal,38.5244,-8.8882
+POR,Sp Braga,Braga,41.5514,-8.42311
+POR,Sp Lisbon,Lisbon,38.72509,-9.1498
+POR,Tondela,Tondela,40.51682,-8.08087
+POR,Uniao Madeira,Funchal,32.66568,-16.92547
+POR,Vizela,Vizela,41.38242,-8.24887
+SCO,Aberdeen,Aberdeen,57.14369,-2.09814
+SCO,Airdrie Utd,Airdrie,55.86602,-3.98025
+SCO,Albion Rvs,Coatbridge,55.86216,-4.02469
+SCO,Alloa,Alloa,56.11586,-3.78997
+SCO,Annan Athletic,Annan,54.98839,-3.25647
+SCO,Arbroath,Arbroath,56.56317,-2.58736
+SCO,Ayr,Ayr,55.46273,-4.63393
+SCO,Berwick,Berwick-Upon-Tweed,55.76868,-2.00537
+SCO,Bonnyrigg Rose,Bonnyrigg,55.87329,-3.1051
+SCO,Brechin,Brechin,56.72993,-2.65729
+SCO,Celtic,Glasgow,55.86515,-4.25763
+SCO,Clyde,Cumbernauld,55.94685,-3.99051
+SCO,Cove Rangers,Aberdeen,57.14369,-2.09814
+SCO,Cowdenbeath,Cowdenbeath,56.11194,-3.34426
+SCO,Dumbarton,Dumbarton,55.94433,-4.57061
+SCO,Dundee,Dundee,56.46913,-2.97489
+SCO,Dundee United,Dundee,56.46913,-2.97489
+SCO,Dunfermline,Dunfermline,56.07156,-3.45887
+SCO,East Fife,Methil,56.18543,-3.02157
+SCO,East Kilbride,East Kilbride,55.76412,-4.17669
+SCO,East Stirling,Falkirk,56.0021,-3.78535
+SCO,Edinburgh City,Edinburgh,55.95206,-3.19648
+SCO,Elgin,Elgin,57.64947,-3.31843
+SCO,FC Edinburgh,Edinburgh,55.95206,-3.19648
+SCO,Falkirk,Falkirk,56.0021,-3.78535
+SCO,Forfar,Forfar,56.64382,-2.89001
+SCO,Hamilton,Hamilton,55.76667,-4.03333
+SCO,Hearts,Edinburgh,55.95206,-3.19648
+SCO,Hibernian,Edinburgh,55.95206,-3.19648
+SCO,Inverness C,Inverness,57.47908,-4.22398
+SCO,Kelty Hearts,Kelty,56.13362,-3.3869
+SCO,Kilmarnock,Kilmarnock,55.61171,-4.49581
+SCO,Livingston,Livingston,55.90288,-3.52261
+SCO,Montrose,Montrose,56.71683,-2.46695
+SCO,Morton,Greenock,55.94838,-4.76121
+SCO,Motherwell,Motherwell,55.78924,-3.99187
+SCO,Partick,Glasgow,55.86515,-4.25763
+SCO,Peterhead,Peterhead,57.50517,-1.78435
+SCO,Queen of Sth,Dumfries,55.06959,-3.61139
+SCO,Queens Park,Glasgow,55.86515,-4.25763
+SCO,Raith Rvs,Kirkcaldy,56.11683,-3.15999
+SCO,Rangers,Glasgow,55.86515,-4.25763
+SCO,Ross County,Dingwall,57.59531,-4.42721
+SCO,Spartans,Edinburgh,55.95206,-3.19648
+SCO,St Johnstone,Perth,56.39522,-3.43139
+SCO,St Mirren,Paisley,55.83173,-4.43254
+SCO,Stenhousemuir,Larbert,56.02246,-3.82872
+SCO,Stirling,Stirling,56.11903,-3.93682
+SCO,Stranraer,Stranraer,54.90234,-5.02731
+TUR,Ad. Demirspor,Adana,36.98615,35.32531
+TUR,Adanaspor,Adana,36.98615,35.32531
+TUR,Akhisar Belediyespor,Akhisar,38.91852,27.84006
+TUR,Alanyaspor,Alanya,36.54375,31.99982
+TUR,Altay,Izmir,38.41273,27.13838
+TUR,Amedspor,Diyarbakır,37.91363,40.21721
+TUR,Ankaragucu,Ankara,39.91987,32.85427
+TUR,Antalyaspor,Antalya,36.90812,30.69556
+TUR,Balikesirspor,Balıkesir,39.64917,27.88611
+TUR,Besiktas,Istanbul,41.01384,28.94966
+TUR,Bodrumspor,Bodrum,37.03833,27.42917
+TUR,Bursaspor,Bursa,40.19559,29.06013
+TUR,Buyuksehyr,Istanbul,41.01384,28.94966
+TUR,Corum,Çorum,40.54889,34.95333
+TUR,Denizlispor,Denizli,37.77417,29.0875
+TUR,Elazigspor,Elâzığ,38.67431,39.22321
+TUR,Erciyesspor,Kayseri,38.73222,35.48528
+TUR,Erzurum BB,Erzurum,39.90861,41.27694
+TUR,Erzurumspor,Erzurum,39.90861,41.27694
+TUR,Eskisehirspor,Eskişehir,39.77667,30.52056
+TUR,Eyupspor,Istanbul,41.01384,28.94966
+TUR,Fenerbahce,Istanbul,41.01384,28.94966
+TUR,Galatasaray,Istanbul,41.01384,28.94966
+TUR,Gaziantep,Gaziantep,37.05944,37.3825
+TUR,Gaziantepspor,Gaziantep,37.05944,37.3825
+TUR,Genclerbirligi,Ankara,39.91987,32.85427
+TUR,Giresunspor,Giresun,40.91698,38.38741
+TUR,Goztep,Izmir,38.41273,27.13838
+TUR,Hatayspor,Antakya,36.20655,36.15722
+TUR,Istanbulspor,Istanbul,41.01384,28.94966
+TUR,Karabukspor,Karabük,41.20488,32.62768
+TUR,Karagumruk,Istanbul,41.01384,28.94966
+TUR,Kasimpasa,Istanbul,41.01384,28.94966
+TUR,Kayserispor,Kayseri,38.73222,35.48528
+TUR,Kocaelispor,Izmit,40.766,29.917
+TUR,Konyaspor,Konya,37.87135,32.48464
+TUR,Mersin Idman Yurdu,Mersin,36.81196,34.63886
+TUR,Orduspor,Ordu,40.97782,37.89047
+TUR,Osmanlispor,Ankara,39.91987,32.85427
+TUR,Pendikspor,Istanbul,41.01384,28.94966
+TUR,Rizespor,Rize,41.02083,40.52194
+TUR,Samsunspor,Samsun,41.27976,36.3361
+TUR,Sivasspor,Sivas,39.74833,37.01611
+TUR,Trabzonspor,Trabzon,41.005,39.72694
+TUR,Umraniyespor,Istanbul,41.01384,28.94966
+TUR,Yeni Malatyaspor,Malatya,38.35018,38.31667

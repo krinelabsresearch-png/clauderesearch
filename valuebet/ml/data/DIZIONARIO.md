@@ -1,6 +1,6 @@
 # Dizionario del dataset
 
-110937 partite, 310 colonne, 27/07/2012 → 07/12/2026.
+110937 partite, 312 colonne, 27/07/2012 → 07/12/2026.
 xG stimati = 0.266 × tiri in porta + 0.006 × tiri fuori.
 
 ## Regole
@@ -279,8 +279,8 @@ xG stimati = 0.266 × tiri in porta + 0.006 × tiri fuori.
 | `trasf_partite_ult14g` | 100% |
 | `trasf_partite_ult30g` | 100% |
 | `trasf_partite_totali_nei_dati` | 100% |
-| `casa_posizione` | 100% |
-| `casa_posizione_relativa` | 100% |
+| `casa_posizione` | 97% |
+| `casa_posizione_relativa` | 97% |
 | `casa_punti_classifica` | 100% |
 | `casa_partite_giocate` | 100% |
 | `casa_media_punti_classifica` | 97% |
@@ -299,8 +299,8 @@ xG stimati = 0.266 × tiri in porta + 0.006 × tiri fuori.
 | `casa_neopromossa` | 100% |
 | `casa_retrocessa` | 100% |
 | `casa_assente_stagione_prec` | 100% |
-| `trasf_posizione` | 100% |
-| `trasf_posizione_relativa` | 100% |
+| `trasf_posizione` | 97% |
+| `trasf_posizione_relativa` | 97% |
 | `trasf_punti_classifica` | 100% |
 | `trasf_partite_giocate` | 100% |
 | `trasf_media_punti_classifica` | 97% |
@@ -345,6 +345,8 @@ xG stimati = 0.266 × tiri in porta + 0.006 × tiri fuori.
 | `lega_vantaggio_casa_gol` | 100% |
 | `lega_perc_over25` | 100% |
 | `lega_partite_ultimo_anno` | 100% |
+| `geo_distanza_km` | 100% |
+| `geo_derby` | 100% |
 | `diff_gol_fatti_ult10` | 100% |
 | `diff_gol_subiti_ult10` | 100% |
 | `diff_xg_stimati_fatti_ult10` | 79% |
@@ -358,7 +360,7 @@ xG stimati = 0.266 × tiri in porta + 0.006 × tiri fuori.
 | `diff_xg_stimati_fatti_esp` | 82% |
 | `diff_xg_stimati_subiti_esp` | 82% |
 | `diff_punti_stagione` | 97% |
-| `diff_posizione_relativa` | 100% |
+| `diff_posizione_relativa` | 97% |
 | `diff_media_punti_classifica` | 97% |
 | `diff_media_punti_stagione_prec` | 81% |
 | `diff_giorni_riposo` | 100% |

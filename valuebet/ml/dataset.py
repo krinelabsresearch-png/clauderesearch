@@ -105,9 +105,11 @@ def base_table(raw: pd.DataFrame) -> pd.DataFrame:
     m["stagione"] = raw["stagione"]
     m["data"] = raw["data"]
     m["ora"] = raw["Time"] if "Time" in raw else np.nan
-    m["squadra_casa"] = raw["HomeTeam"].str.strip()
-    m["squadra_trasf"] = raw["AwayTeam"].str.strip()
-    m["arbitro"] = raw["Referee"].str.strip() if "Referee" in raw else np.nan
+    fix = {"\x92": "'", "\u2019": "'"}   # apostrofi Windows-1252 letti come latin-1
+    norm = lambda s: s.str.strip().replace(fix, regex=True)  # noqa: E731
+    m["squadra_casa"] = norm(raw["HomeTeam"])
+    m["squadra_trasf"] = norm(raw["AwayTeam"])
+    m["arbitro"] = norm(raw["Referee"]) if "Referee" in raw else np.nan
     for name, (hc, ac) in STATS.items():
         m[f"post_casa_{name}"] = _num(raw, hc)
         m[f"post_trasf_{name}"] = _num(raw, ac)
@@ -543,7 +545,8 @@ def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     ds = build()
     path = os.path.join(OUT, "dataset.parquet")
-    ds.to_parquet(path, index=False)
+    ds.to_parquet(path + ".tmp", index=False)
+    os.replace(path + ".tmp", path)   # scrittura atomica: chi legge in parallelo non vede file a metà
     write_dictionary(ds, os.path.join(OUT, "DIZIONARIO.md"))
     print(f"scritto {path}: {len(ds)} partite, {ds.shape[1]} colonne, {len(feature_columns(ds))} feature")
 

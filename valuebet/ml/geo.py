@@ -156,6 +156,16 @@ CITTA = {  # (paese, squadra) -> città da cercare
 }
 
 
+COORD = {  # coordinate fissate a mano dove la geocodifica sbaglia o non trova la città
+    ("ENG", "West Ham"): (51.539, -0.017, "London Stratford"), ("ENG", "King's Lynn"): (52.754, 0.398, "King's Lynn"),
+    ("ITA", "Mantova"): (45.157, 10.791, "Mantova"), ("ITA", "Ternana"): (42.563, 12.643, "Terni"),
+    ("TUR", "Kocaelispor"): (40.766, 29.917, "Izmit"), ("GRE", "Veria"): (40.524, 22.202, "Veria"),
+    ("ESP", "Levante"): (39.470, -0.376, "Valencia"), ("ESP", "Ponferradina"): (42.546, -6.598, "Ponferrada"),
+    ("ESP", "Xerez"): (36.686, -6.137, "Jerez de la Frontera"), ("FRA", "Monaco"): (43.738, 7.425, "Monaco"),
+    ("POR", "AVS"): (41.370, -8.410, "Vila das Aves"), ("POR", "Aves"): (41.370, -8.410, "Vila das Aves"),
+}
+
+
 def clean(name: str) -> str:
     n = re.sub(r"\b(Town|United|Utd|City|Rvs|Athletic|County|FC|AFC|SK|VA|BB)\b", "", name)
     n = re.sub(r"(?i)(belediye)?spor$", "", n.strip())
@@ -186,17 +196,32 @@ def geocode(query: str, cc: str):
 
 def main() -> None:
     ds = pd.read_parquet(os.path.join(ROOT, "ml", "data", "dataset.parquet"), columns=["paese", "squadra_casa"])
+    ds["squadra_casa"] = ds["squadra_casa"].str.replace("\x92", "'")
     teams = sorted({(p, t) for p, t in zip(ds["paese"], ds["squadra_casa"])})
-    rows, missing = [], []
-    for p, t in teams:
+    from concurrent.futures import ThreadPoolExecutor
+
+    old = {}
+    if os.path.exists(OUT):   # riusa le coordinate già trovate (si rigeocodificano solo le mancanti)
+        old = {(r.paese, r.squadra): r for r in pd.read_csv(OUT).dropna(subset=["lat"]).itertuples()}
+
+    def one(pt):
+        p, t = pt
         q = CITTA.get((p, t), clean(t))
+        if (p, t) in old and (p, t) not in COORD:
+            r = old[(p, t)]
+            return {"paese": p, "squadra": t, "citta": r.citta, "lat": r.lat, "lon": r.lon, "query": q}
+        if (p, t) in COORD:
+            la, lo, c = COORD[(p, t)]
+            return {"paese": p, "squadra": t, "citta": c, "lat": la, "lon": lo, "query": q}
         g = geocode(q, CC[p]) or (geocode(t, CC[p]) if q != t else None)
-        if g:
-            rows.append({"paese": p, "squadra": t, "citta": g[2], "lat": g[0], "lon": g[1]})
-        else:
-            rows.append({"paese": p, "squadra": t, "citta": None, "lat": None, "lon": None})
-            missing.append(f"{p}|{t} ({q})")
-        time.sleep(0.05)
+        return {"paese": p, "squadra": t, "citta": g[2] if g else None, "lat": g[0] if g else None,
+                "lon": g[1] if g else None, "query": q}
+
+    with ThreadPoolExecutor(12) as ex:
+        rows = list(ex.map(one, teams))
+    missing = [f"{r['paese']}|{r['squadra']} ({r.pop('query')})" if r["lat"] is None else r.pop("query") and None
+               for r in rows]
+    missing = [x for x in missing if x]
     pd.DataFrame(rows).to_csv(OUT, index=False)
     print(f"scritto {OUT}: {len(rows) - len(missing)}/{len(rows)} squadre geolocalizzate")
     if missing:
