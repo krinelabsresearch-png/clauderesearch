@@ -38,6 +38,10 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
 
 ## Note di avanzamento
 
+- 2026-12-09 17:25 UTC: terzo limite (reset 17:20) e riavvio alle ~15:06. Fatti: preds lgbm (14:19), rf base (14:56).
+  Rilanciata la catena XGBoost v2 (scratchpad/run_xgb_v2.sh, riprende da sqlite); ripresi i subagenti GBM e modelli
+  (catboost_v2/glm_v2/rf_v2 su selezione_v2 ancora da fare).
+
 - 2026-12-09 13:05 UTC: feature_sets.json pronto; corretto doppione lega_cat in common.feature_list; rigenerato
   features_v2.parquet. Avviati: subagente Opus XGBoost v2 + LightGBM con Optuna (preds xgb_v2, lgbm); il subagente
   modelli rilancerà CatBoost/GLM/RF su selezione_v2 (preds catboost_v2, glm_v2, rf_v2) dopo l'RF base.
