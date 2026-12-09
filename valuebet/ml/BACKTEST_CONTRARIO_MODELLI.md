@@ -23,9 +23,10 @@ ver. = verifica 2018/19–2026/27; tar. = taratura 2016/17–2017/18.
 
 - **La strategia contraria funziona con quasi tutti i modelli** nel periodo di verifica: X1 batte P con 15
   modelli su 17 nell'80% o più dei ricampionamenti (portafoglio adm) e con tutti nel 90% o più (ampio).
-- **Un modello sofisticato non serve.** Il più preciso (stacking v2) non è il migliore. Il migliore è B, il
-  sistema di rating semplice (Elo + pi-rating + Glicko con logit ordinato): è l'unico che fa meglio di P in
-  entrambi i portafogli e in entrambi i periodi, taratura compresa.
+- **Un modello sofisticato non serve.** Il più preciso (stacking v2) non è il migliore. Con X0 solo tre modelli
+  fanno meglio di P in entrambi i portafogli e in entrambi i periodi, taratura compresa: B (il sistema di rating
+  semplice: Elo + pi-rating + Glicko con logit ordinato), Random Forest v2 e CatBoost. Tra i tre B è il più
+  semplice e quello con il conto Kelly più alto in verifica.
 - Anche il controllo ingenuo (frequenze di lega) migliora un po' P: parte dell'effetto è un semplice schema dei
   prezzi (si scommette dove Pinnacle è più ottimista della media storica, cioè soprattutto sulle favorite), ma
   un modello di forza delle squadre lo raddoppia.
@@ -34,13 +35,15 @@ ver. = verifica 2018/19–2026/27; tar. = taratura 2016/17–2017/18.
 
 ## Cautele
 
-- Su 17 modelli × 5 varianti scegliere il migliore a posteriori è ottimistico: B è stato scelto perché coerente
-  in tutti e quattro i casi (2 portafogli × 2 periodi), non solo per il risultato più alto.
+- Su 17 modelli × 5 varianti scegliere il migliore a posteriori è ottimistico: B con X0 è indicato perché coerente
+  in tutti e quattro i casi (2 portafogli × 2 periodi), non solo per il risultato più alto. Con X1 B rende di più in
+  verifica, ma in taratura adm faceva peggio di P (−3,3% contro −2,7%).
 - In taratura 2016/17–2017/18 nel portafoglio adm quasi tutte le varianti perdevano (come P); il vantaggio della
   strategia contraria si vede soprattutto dal 2018/19.
 - N (estrapolazione) è più stabile tra i modelli ma rende meno di X.
 
 ## Proposta
 
-Provare in avanti, in parallelo a P, la strategia **X1 con il modello B (rating)**: scommesse del motore solo
-dove Pinnacle di apertura dà all'esito almeno 1 punto in più del modello di rating.
+Provare in avanti, in parallelo a P, la strategia contraria con il modello B (rating): **X0** (scommesse del
+motore solo dove Pinnacle di apertura dà all'esito più probabilità del modello di rating) e, come variante più
+selettiva, **X1** (almeno 1 punto in più).
