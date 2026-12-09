@@ -1,0 +1,19 @@
+{
+ "f8312c06": {
+  "cfg": {
+   "depth": 6,
+   "learning_rate": 0.03,
+   "l2_leaf_reg": 10
+  },
+  "iters": {
+   "h": 363,
+   "a": 261,
+   "c": 337
+  },
+  "teams": true,
+  "feature_set": null,
+  "extra": [],
+  "loss_senza_squadre": 2.7912502387161116,
+  "loss_con_squadre": 2.7910784953145265
+ }
+}
