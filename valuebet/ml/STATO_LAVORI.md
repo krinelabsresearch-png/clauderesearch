@@ -35,4 +35,6 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
 
 ## Note di avanzamento
 
+- 2026-12-09 07:21 UTC: limite di 5 ore raggiunto alle ~05:30 e container riavviato; subagenti feature e modelli
+  ripresi (SendMessage). Su disco: features_v2.parquet, script di selezione, catboost/glm/rf/bivariate (parziali).
 - 2026-12-09: lanciati in parallelo i subagenti feature (Opus) e modelli alternativi (Sonnet); backtest C+ completato.
