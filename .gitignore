@@ -9,3 +9,4 @@ valuebet/ml/data/*.parquet
 valuebet/ml/preds/*.parquet
 valuebet/catboost_info/
 valuebet/ml/data/cache_v2/
+valuebet/ml/models/_cache/
