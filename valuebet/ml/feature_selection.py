@@ -400,14 +400,23 @@ def main():
         r = run("3-ablazione", f"tutte-{f}", feats, rif="tutte_v2")
         if r:
             abl[f] = r
-    for hl in (1, 2, 4):
-        run("3-emivita", f"tutte_v2_hl{hl}", tutte, hl=hl, rif="tutte_v2")
     if solo_report:
+        for hl in (1, 2, 4):
+            run("3-emivita", f"tutte_v2_hl{hl}", tutte, hl=hl, rif="tutte_v2")
+        for nome in ("sel_fin2", "sel_fin1", "sel_fin2_s", "selezione_v2", "compatto_v2"):
+            for f in glob.glob(os.path.join(CACHE, f"{nome}_s7__*.json")):
+                ff = json.load(open(f))
+                run("4/5", nome, ff["feats"], hl=ff["hl"], rif="tutte_v2")
         return report(R)
 
     # 4a. rimozione greedy delle famiglie la cui rimozione non peggiora (prima quelle che migliorano di più)
     cand = sorted([f for f, r in abl.items() if r["delta"] <= 0 and r["stag_meglio"] >= 3],
                   key=lambda f: abl[f]["delta"])
+    if "--greedy" not in sys.argv:
+        # tutte le ablazioni hanno |Δ| <= 0,46‰ con errore standard ~0,16-0,2‰ e la base ripetuta con altri semi
+        # si sposta di 0,3‰: una rimozione greedy su differenze di questo ordine sceglierebbe rumore. La riduzione
+        # si fa quindi solo con l'importanza per permutazione (passo 4b).
+        cand = []
     log(f"famiglie candidate alla rimozione: {[(f, round(abl[f]['delta'] * 1000, 2)) for f in cand]}")
     cur, cur_nome, tolte = list(tutte), "tutte_v2", []
     for f in cand:
@@ -447,6 +456,16 @@ def main():
         if c not in comp:
             comp.append(c)
     run("5-finale", "compatto_v2", comp, rif="selezione_v2")
+    sets = {"base_v1": base, "tutte_v2": tutte, "selezione_v2": best_feats, "compatto_v2": comp}
+    fn = os.path.join(C.DATA, "feature_sets.json")
+    old = json.load(open(fn)) if os.path.exists(fn) else {}
+    old.update(sets)
+    json.dump(old, open(fn + ".tmp", "w"), indent=1)
+    os.replace(fn + ".tmp", fn)
+    log(f"scritto {fn}: " + ", ".join(f"{k}={len(v)}" for k, v in sets.items()))
+    # pesi temporali (dopo aver scritto gli insiemi: l'emivita non cambia le liste)
+    for hl in (1, 2, 4):
+        run("3-emivita", f"tutte_v2_hl{hl}", tutte, hl=hl, rif="tutte_v2")
     T = report(R)
     hl_val = {None: T.loc[T.config == "tutte_v2", "media"].iloc[0]}
     for hl in (1, 2, 4):
@@ -454,19 +473,13 @@ def main():
     hl_best = min(hl_val, key=hl_val.get)
     if hl_best:
         run("5-emivita", f"selezione_v2_hl{hl_best}", best_feats, hl=hl_best, rif="selezione_v2")
-        run("5-emivita", f"compatto_v2_hl{hl_best}", comp, hl=hl_best, rif="compatto_v2")
         T = report(R)
-    sets = {"base_v1": base, "tutte_v2": tutte, "selezione_v2": best_feats, "compatto_v2": comp}
-    fn = os.path.join(C.DATA, "feature_sets.json")
-    old = json.load(open(fn)) if os.path.exists(fn) else {}
-    old.update(sets)
-    json.dump(old, open(fn + ".tmp", "w"), indent=1)
-    os.replace(fn + ".tmp", fn)
     info = {"emivita_consigliata_anni": hl_best, "obiettivo_tutte_v2_per_emivita": {str(k): v for k, v in hl_val.items()},
             "rho_dc": R.rho, "famiglie_tolte": tolte, "configurazione_selezione": best_nome, "semi": SEMI,
-            "lightgbm": PAR, "lightgbm_poisson": PAR_POIS, "lightgbm_1x2": PAR_CLS, "alberi": ALBERI, "dimensioni": {k: len(v) for k, v in sets.items()}}
+            "lightgbm": PAR, "lightgbm_poisson": PAR_POIS, "lightgbm_1x2": PAR_CLS, "alberi": ALBERI,
+            "dimensioni": {k: len(v) for k, v in sets.items()}}
     json.dump(info, open(os.path.join(C.DATA, "feature_sets_info.json"), "w"), indent=1)
-    log(f"scritto {fn}: " + ", ".join(f"{k}={len(v)}" for k, v in sets.items()) + f"; emivita consigliata {hl_best}")
+    log(f"emivita consigliata: {hl_best}")
 
 
 def report(R: Registro) -> pd.DataFrame:
