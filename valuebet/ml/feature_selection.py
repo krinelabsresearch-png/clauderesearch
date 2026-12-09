@@ -438,7 +438,7 @@ def main():
     cand_sets = {"sel_fin2": riduci_finestre(imp, 2, 0.0), "sel_fin1": riduci_finestre(imp, 1, 0.0),
                  "sel_fin2_s": riduci_finestre(imp, 2, 2e-5)}
     best_nome, best_feats = rid_nome, cur
-    best_val = R.L[rid_nome].groupby("stagione").obj.mean().mean()
+    best_val = R.L[rid_nome].groupby("stagione")["obj"].mean().mean()
     for nome, feats in cand_sets.items():
         feats = [c for c in cur if c in set(feats)]
         r = run("4-ridond", nome, feats, rif=rid_nome)
