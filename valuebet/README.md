@@ -127,6 +127,9 @@ CatBoost, GLM regolarizzato, Random Forest; stacking log-lineare (`ml/stacking.p
 C+ 1,0127 → **stacking v2 1,0103** (z = 8,5; meglio in tutte le 9 stagioni) · Pinnacle apertura 1,0017. Nel
 backtest di tutti i modelli (`ml/backtest_report/tabelle_v2.md`) i filtri v2 portano il CLV a +2,1–2,5%, ma nessuno
 migliora il ROI reale rispetto alla strategia senza filtro.
+Confronto diretto "solo distanza da Pinnacle" contro "Pinnacle + conferma dello stacking v2"
+(`ml/backtest_conferma.py`, sintesi in `ml/BACKTEST_CONFERMA.md`): la conferma alza il CLV ma abbassa il ROI
+(portafoglio ampio +1,9% contro −1,3%); meglio non filtrare.
 
 ```bash
 python3 -m ml.dataset && python3 -m ml.geo && python3 -m ml.dataset   # dataset (geo serve per le distanze)

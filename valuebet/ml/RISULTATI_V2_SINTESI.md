@@ -70,3 +70,6 @@ sharp vs soft); le strategie S1–S4 sono state tarate su 1617–1718 con lo sta
    aumentano il CLV ma non il guadagno reale.
 3. Per il motore conviene quindi **non** filtrare le scommesse sharp vs soft con un modello (o al più una fusione
    leggera con w ≈ 0,05), e continuare a misurare insieme CLV e ROI reale.
+
+Approfondimento: confronto diretto tra "solo distanza da Pinnacle" e "Pinnacle + conferma dello stacking v2"
+in `ml/BACKTEST_CONFERMA.md`.
