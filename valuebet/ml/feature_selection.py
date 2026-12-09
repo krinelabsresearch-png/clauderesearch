@@ -56,7 +56,13 @@ assert all(s < "1819" for s in SEL)
 PAR = dict(learning_rate=0.05, num_leaves=12, min_child_samples=200, feature_fraction=0.5, bagging_fraction=0.8,
            bagging_freq=1, lambda_l2=5.0, max_bin=63, cat_smooth=50, min_data_per_group=200, num_threads=2,
            verbose=-1, seed=7, deterministic=True, force_col_wise=True)
-ALBERI = {"pois": 400, "cls": 300}
+# Diagnosi su 1516 e 1718 (curve di validazione): con learning rate 0,05 il multiclasse è al minimo dopo ~70
+# alberi e a 300 alberi è già peggiore di ~5‰ (sovradattamento → forte varianza tra semi). Il classificatore usa
+# quindi learning rate 0,02 con più regolarizzazione (minimo piatto tra 150 e 300 alberi); i Poisson con 0,05
+# hanno il minimo verso 120-350 alberi.
+PAR_POIS = {}
+PAR_CLS = dict(learning_rate=0.02, min_child_samples=400, lambda_l2=20.0)
+ALBERI = {"pois": 250, "cls": 200}
 SEMI = (7, 8)         # ogni configurazione = media di 2 semi
 TOL = 0.0001          # peggioramento tollerato (obiettivo medio) per togliere una famiglia
 T0 = time.time()
@@ -175,7 +181,7 @@ def gruppo(c: str) -> str:
 
 # =========================================================================== addestramento e misura
 def _chiave(feats, hl, seed) -> str:
-    return hashlib.md5(json.dumps([sorted(feats), hl, seed, PAR, ALBERI]).encode()).hexdigest()[:10]
+    return hashlib.md5(json.dumps([sorted(feats), hl, seed, PAR, PAR_POIS, PAR_CLS, ALBERI]).encode()).hexdigest()[:10]
 
 
 def addestra(Xtr, ytr, w):
@@ -183,11 +189,11 @@ def addestra(Xtr, ytr, w):
                       params={k: PAR[k] for k in ("max_bin", "verbose", "min_data_per_group", "cat_smooth")})
     dtr.construct()
     mod = {}
-    mod["casa"] = lgb.train({**PAR, "objective": "poisson"}, dtr, ALBERI["pois"])
+    mod["casa"] = lgb.train({**PAR, **PAR_POIS, "objective": "poisson"}, dtr, ALBERI["pois"])
     dtr.set_label(ytr["target_gol_trasf"].to_numpy(float))
-    mod["trasf"] = lgb.train({**PAR, "objective": "poisson"}, dtr, ALBERI["pois"])
+    mod["trasf"] = lgb.train({**PAR, **PAR_POIS, "objective": "poisson"}, dtr, ALBERI["pois"])
     dtr.set_label(ytr["y"].to_numpy())
-    mod["1x2"] = lgb.train({**PAR, "objective": "multiclass", "num_class": 3}, dtr, ALBERI["cls"])
+    mod["1x2"] = lgb.train({**PAR, **PAR_CLS, "objective": "multiclass", "num_class": 3}, dtr, ALBERI["cls"])
     return mod
 
 
@@ -458,7 +464,7 @@ def main():
     os.replace(fn + ".tmp", fn)
     info = {"emivita_consigliata_anni": hl_best, "obiettivo_tutte_v2_per_emivita": {str(k): v for k, v in hl_val.items()},
             "rho_dc": R.rho, "famiglie_tolte": tolte, "configurazione_selezione": best_nome, "semi": SEMI,
-            "lightgbm": PAR, "alberi": ALBERI, "dimensioni": {k: len(v) for k, v in sets.items()}}
+            "lightgbm": PAR, "lightgbm_poisson": PAR_POIS, "lightgbm_1x2": PAR_CLS, "alberi": ALBERI, "dimensioni": {k: len(v) for k, v in sets.items()}}
     json.dump(info, open(os.path.join(C.DATA, "feature_sets_info.json"), "w"), indent=1)
     log(f"scritto {fn}: " + ", ".join(f"{k}={len(v)}" for k, v in sets.items()) + f"; emivita consigliata {hl_best}")
 
