@@ -8,7 +8,8 @@ Legge tutte le previsioni in ml/preds/*.parquet (formato in ml/PROTOCOLLO.md) e 
 - Diebold-Mariano tra coppie di modelli (differenza media delle log-loss per partita, errore standard per giornata);
 - movimento del mercato: la differenza modello − Pinnacle apertura prevede lo spostamento apertura → chiusura?
 
-Uso:  cd valuebet && python3 -m ml.evaluate        (scrive ml/RISULTATI_MODELLI.md)
+Uso:  cd valuebet && python3 -m ml.evaluate [--dal 1819] [--modelli a b c] [--out file.md]
+      (default: tutte le previsioni in ml/preds, scrive ml/RISULTATI_MODELLI.md)
 """
 from __future__ import annotations
 
@@ -79,6 +80,8 @@ def load():
     ds["y"] = ds["target_esito"].map({"H": 0, "D": 1, "A": 2}).to_numpy()
     models = {}
     for f in sorted(glob.glob(os.path.join(PREDS, "*.parquet"))):
+        if f.endswith("_importanza.parquet"):
+            continue
         models[os.path.basename(f)[:-8]] = pd.read_parquet(f).set_index("match_id")
     return ds, models
 
@@ -156,11 +159,23 @@ def table(header, rows):
 
 # ------------------------------------------------------------------------- report
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dal", default=None, help="prima stagione valutata, es. 1819 (test del protocollo v2)")
+    ap.add_argument("--modelli", nargs="*", default=None, help="sottoinsieme dei file in ml/preds")
+    ap.add_argument("--out", default=None, help="file markdown di uscita")
+    args = ap.parse_args()
+    global OUT
+    OUT = args.out or OUT
     ds, models = load()
+    if args.dal:
+        ds = ds[ds["stagione"] >= args.dal]
+    if args.modelli:
+        models = {k: v for k, v in models.items() if k in args.modelli}
     if not models:
         print("nessuna previsione in ml/preds/")
         return
-    ids = sorted(set.intersection(*[set(m.index) for m in models.values()]))
+    ids = sorted(set.intersection(*[set(m.index) for m in models.values()]) & set(ds["match_id"]))
     base = ["dixon_coles", "ratings", "gbm"]
     if all(b in models for b in base):   # media semplice dei tre modelli
         models["media_abc"] = sum(models[b].loc[ids, models["gbm"].columns] for b in base) / 3
