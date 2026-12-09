@@ -24,8 +24,8 @@ import ml.common as C
 warnings.filterwarnings("ignore", category=ConvergenceWarning)
 HP_PATH = os.path.join(L.HERE, "glm_model_hp.json")
 CATS = ["lega_cat", "paese_cat"]
-GRID_C = [0.0003, 0.001, 0.003, 0.01, 0.03]
-GRID_ALPHA = [0.001, 0.003, 0.01, 0.03, 0.1]
+GRID_C = [0.00003, 0.0001, 0.0003, 0.001]
+GRID_ALPHA = [0.03, 0.1, 0.3, 1.0, 3.0]
 
 
 class Prep:
