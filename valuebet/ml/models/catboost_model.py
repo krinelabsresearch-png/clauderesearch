@@ -69,7 +69,7 @@ def make_fit(ds, X, cats, cfg, iters):
         mh.fit(Xtr, ds.loc[tr, "target_gol_casa"].to_numpy(float))
         ma.fit(Xtr, ds.loc[tr, "target_gol_trasf"].to_numpy(float))
         mc.fit(Xtr, ds.loc[tr, "y"].to_numpy())
-        return mh.predict(Xte, prediction_type="Exposure"), ma.predict(Xte, prediction_type="Exposure"), mc.predict_proba(Xte)
+        return mh.predict(Xte, prediction_type="Exponent"), ma.predict(Xte, prediction_type="Exponent"), mc.predict_proba(Xte)
     return fit_predict
 
 
