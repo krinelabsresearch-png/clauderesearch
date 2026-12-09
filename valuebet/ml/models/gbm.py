@@ -210,11 +210,12 @@ def run(use_rating: bool = False):
     out = []
     for s in TEST:
         y0 = 2000 + int(s[:2])
-        for start, end in ((pd.Timestamp(f"{y0}-07-01"), pd.Timestamp(f"{y0 + 1}-01-01")),
-                           (pd.Timestamp(f"{y0 + 1}-01-01"), pd.Timestamp(f"{y0 + 1}-07-01"))):
-            te = ds[(ds["stagione"] == s) & (ds["data"] >= start) & (ds["data"] < end)]
+        jan = pd.Timestamp(f"{y0 + 1}-01-01")
+        season = ds[ds["stagione"] == s]
+        for te in (season[season["data"] < jan], season[season["data"] >= jan]):   # andata / ritorno
             if te.empty:
                 continue
+            start = te["data"].min()   # (la 1920 finisce ad agosto 2020: nessuna partita resta esclusa)
             tr = ds[ds["data"] < start]
             lh, la, pc = predict_models(fit_models(tr, feats, params, n_trees), te, feats)
             m = score_matrix(lh, la, rho)
