@@ -113,6 +113,12 @@ insieme a Pinnacle per trovare value bet. Protocollo comune in `ml/PROTOCOLLO.md
 - **Valutazione** (`ml/evaluate.py`): log-loss, RPS, Brier, calibrazione, distanza da Pinnacle, combinazione con
   Pinnacle, Diebold-Mariano, previsione del movimento apertura → chiusura.
 
+Risultati (71.264 partite 2016/17–2025/26 con Pinnacle, log-loss 1X2, più basso è meglio): motore 1,0233 ·
+A 1,0175 · B 1,0159 · C 1,0142 · **C+ (XGBoost con i rating di B) 1,0119** · Pinnacle apertura 1,0005 · chiusura 0,9973.
+C+ dimezza quasi la distanza dal mercato rispetto al modello del motore. Nessun modello batte Pinnacle e la
+combinazione col mercato non migliora la log-loss. Però la chiusura si muove verso XGBoost quando questo
+si discosta dall'apertura (t = 34): è il segnale da sfruttare nel backtest.
+
 ```bash
 python3 -m ml.dataset && python3 -m ml.geo && python3 -m ml.dataset   # dataset (geo serve per le distanze)
 python3 -m ml.models.dixon_coles ; python3 -m ml.models.ratings ; python3 -m ml.models.gbm [--rating]
