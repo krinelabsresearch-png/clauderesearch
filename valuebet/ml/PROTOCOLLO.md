@@ -58,3 +58,25 @@ della quota Pinnacle dall'apertura alla chiusura.
 
 La macchina ha 4 CPU e 15 GB di RAM, condivisi tra i tre modelli: ogni modello usa al massimo 1-2 thread
 (`OMP_NUM_THREADS`, `n_jobs`, `cores`) e deve finire in tempi ragionevoli (indicativamente meno di un'ora).
+
+---
+
+# Protocollo v2 (fase di miglioramento)
+
+I risultati 2016/17+ del protocollo v1 sono già stati visti: per non scegliere guardando il test, nella fase di
+miglioramento valgono queste regole (implementate in `ml/common.py`).
+
+| uso | stagioni |
+|---|---|
+| **selezione**: feature, iperparametri, scelta dei modelli, pesi dello stacking | `1415`, `1516`, `1617`, `1718` |
+| **test finale** (guardato una sola volta alla fine, per tutti i modelli insieme) | `1819` … `2627` |
+
+- Finestre walk-forward identiche per tutti (`common.folds`): per ogni stagione si riaddestra prima dell'andata e
+  prima del ritorno (1° gennaio), con le sole partite di data precedente.
+- Ogni modello scrive `ml/preds/<nome>.parquet` con le previsioni di **tutte** le stagioni `1415` … `2627`
+  (ognuna fatta walk-forward) e la colonna in più `stagione`: le stagioni di selezione servono anche per stimare
+  i pesi dello stacking senza usare il test.
+- Obiettivo delle scelte (`common.objective`): log-loss 1X2 + 0,3 × log-loss del risultato esatto, somma sulle
+  4 stagioni di selezione; si preferiscono configurazioni stabili tra le stagioni.
+- Feature: elenco per nome in `ml/data/feature_sets.json` (scelto sulla selezione); mai `mkt_*`, `post_*`, `target_*`.
+- Durante la selezione **non** si calcolano metriche sulle stagioni di test.
