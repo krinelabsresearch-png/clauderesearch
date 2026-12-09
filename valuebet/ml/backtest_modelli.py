@@ -19,6 +19,7 @@ dall'apertura) con parametri scelti SOLO sulle stagioni 1617-1718 e verificati s
 Uso (dalla cartella valuebet/, un solo processo):
     OMP_NUM_THREADS=1 python3 -m ml.backtest_modelli                # tutto (usa la cache se c'è)
     OMP_NUM_THREADS=1 python3 -m ml.backtest_modelli --verifica     # + confronto esatto col backtest del motore
+    OMP_NUM_THREADS=1 python3 -m ml.backtest_modelli --modelli-extra catboost glm stack   # altri modelli come filtro
 Cache (riprendibile): stagioni e tabelle in --cache (default /tmp/claude-0/s/213505076758/scratchpad/bt_cache).
 """
 from __future__ import annotations
@@ -223,6 +224,26 @@ def build_all(cache: str, profiles: dict) -> tuple[pd.DataFrame, dict]:
     T = T[T["mid"].notna()].reset_index(drop=True)
     T["block"] = pd.to_datetime(T["block"], utc=True)
     return T, stats
+
+
+def add_extra_models(T: pd.DataFrame, specs: list[str]) -> pd.DataFrame:
+    """Aggiunge le probabilità di altri modelli (ml/preds/<file>.parquet) alla tabella già in cache e una strategia
+    "filtro di accordo" per ciascuno: così ogni nuovo modello passa dallo stesso backtest senza ricostruire la cache."""
+    is1 = (T["market"] == "1X2").to_numpy()
+    for spec in specs:
+        short, fn = spec.split("=", 1) if "=" in spec else (spec, spec)
+        p = pd.read_parquet(os.path.join(ROOT, "ml", "preds", f"{fn}.parquet")).set_index("match_id")
+        sub = p.reindex(T["mid"])
+        p1 = sub[["p_casa", "p_pari", "p_trasf"]].to_numpy(float)
+        ov = sub["p_over25"].to_numpy(float)
+        for i, ou in enumerate((ov, 1 - ov, np.full(len(T), np.nan))):
+            T[f"m_{short}_{i}"] = np.where(is1, p1[:, i], ou)
+        missing = int(np.isnan(p1[:, 0]).sum())
+        if missing:
+            log(f"[avviso] {short}: {missing} righe senza previsione (nessuna scommessa con questo filtro)")
+        MODEL_LABEL.setdefault(short, short)
+        BASE_STRATS.insert(-1, strat(f"{short} (filtro di accordo)", short, 0.0))
+    return T
 
 
 # =========================================================================== strategie
@@ -564,10 +585,13 @@ def main(argv=None):
     ap.add_argument("--verifica", action="store_true", help="confronto esatto con vbengine.backtest.simulate")
     ap.add_argument("--verifica-stagioni", default="2324,1718,2627")
     ap.add_argument("--out", default=None, help="file markdown delle tabelle (default: <cache>/tabelle.md)")
+    ap.add_argument("--modelli-extra", nargs="*", default=[],
+                    help="altri modelli da provare come filtro: nome=file (file in ml/preds senza .parquet)")
     a = ap.parse_args(argv)
     names = a.profili.split(",")
     profiles = {p: profile_config(p) for p in ("adm", "ampio")}  # la tabella contiene sempre entrambi
     T, stats = build_all(a.cache, profiles)
+    T = add_extra_models(T, a.modelli_extra)
     log(f"righe mercato nell'universo comune: {len(T)}")
     L = ["# Tabelle generate da ml/backtest_modelli.py", "",
          f"Generato il {dt.datetime.now():%Y-%m-%d %H:%M}.", ""]

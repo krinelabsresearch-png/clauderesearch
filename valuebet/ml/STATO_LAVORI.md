@@ -1,0 +1,38 @@
+# Stato dei lavori: miglioramento dei modelli del calcio
+
+File di ripartenza: chi riprende il lavoro (anche dopo un'interruzione per limiti di utilizzo o un riavvio del
+container) legge questo file, controlla cosa esiste già su disco e prosegue dal primo punto non completato.
+Aggiornarlo a ogni passo completato e fare commit + push sul branch `claude/trusting-edison-whjxvz`.
+
+Richiesta dell'utente (sintesi): migliorare il modello prima del backtest con (1) feature engineering e selezione,
+(2) validazione degli iperparametri, (3) altri modelli (LightGBM, CatBoost, Random Forest, regressione regolarizzata,
+uscita bivariata; NO rete neurale), usando subagenti in parallelo (Sonnet per compiti ben definiti, Opus per i
+delicati); **fare il backtest di tutti i modelli sviluppati**; riportare i risultati in italiano.
+
+Regole: protocollo v2 in `ml/PROTOCOLLO.md` (scelte solo su 1415–1718, test 1819+ guardato una sola volta alla fine);
+funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse reali.
+
+## Passi
+
+- [x] Dataset, modelli A/B/C/C+, valutazione v1 (`ml/RISULTATI_MODELLI.md`)
+- [x] Backtest C+ vs motore (`ml/BACKTEST_MODELLI.md`): C+ alza il CLV ma non il ROI; la chiusura Pinnacle si muove
+      verso i modelli più di quanto giustifichino gli esiti → giudicare i modelli anche sul ROI reale
+- [x] Protocollo v2, `ml/common.py`, `ml/stacking.py`, `ml/evaluate.py --dal --modelli`,
+      `ml/backtest_modelli.py --modelli-extra`
+- [ ] Feature engineering + selezione (subagente Opus): `ml/features_v2.py` → `ml/data/features_v2.parquet`,
+      `ml/feature_selection.py` → `ml/data/feature_sets.json` (chiavi base_v1, tutte_v2, selezione_v2, compatto_v2)
+- [ ] Modelli alternativi (subagente Sonnet): `ml/models/catboost_model.py`, `glm_model.py`, `rf_model.py`,
+      `bivariate.py` (+ `bivariate_params.json`) → `ml/preds/{catboost,glm,rf}.parquet`
+- [ ] Ottimizzazione iperparametri con Optuna (subagente Sonnet, DOPO feature_sets.json): LightGBM e XGBoost,
+      pesi temporali, finestra; script `ml/models/lgbm.py` e `ml/tuning.py` → `ml/preds/{lgbm,xgb_v2}.parquet`
+- [ ] Rieseguire A e B con previsioni dal 1415 (per lo stacking) e tutti i modelli con il feature set finale
+- [ ] Stacking (`python3 -m ml.stacking --modelli ...`), pesi stimati solo sul passato
+- [ ] Test finale una sola volta: `python3 -m ml.evaluate --dal 1819 --out ml/RISULTATI_V2.md`
+- [ ] Backtest di TUTTI i modelli: `OMP_NUM_THREADS=1 python3 -m ml.backtest_modelli --modelli-extra <tutti i nuovi>`
+      e report in italiano (CLV e ROI reale)
+- [ ] Report finale all'utente in italiano; aggiornare README; cancellare il promemoria orario
+      (scheduled task "Ripresa automatica lavori modelli calcio") quando tutto è finito
+
+## Note di avanzamento
+
+- 2026-12-09: lanciati in parallelo i subagenti feature (Opus) e modelli alternativi (Sonnet); backtest C+ completato.

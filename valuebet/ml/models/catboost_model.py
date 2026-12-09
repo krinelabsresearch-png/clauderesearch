@@ -27,7 +27,8 @@ HP_PATH = os.path.join(L.HERE, "catboost_model_hp.json")
 CATS = ["lega_cat", "paese_cat"]
 TEAM_CATS = ["team_h", "team_a"]
 TUNE_FOLDS = ["1415_1", "1516_1", "1617_1", "1718_1"]
-GRID = [dict(depth=d, learning_rate=lr, l2_leaf_reg=l2) for d in (4, 6, 8) for lr in (0.03,) for l2 in (3, 10)]
+GRID = [dict(depth=d, learning_rate=0.03, l2_leaf_reg=l2) for d, l2 in ((4, 3), (4, 10), (6, 3), (6, 10), (8, 10))]
+ES_CACHE = os.path.join(L.CACHE, "catboost_es.json")   # risultati early stopping per (feature-set, cfg, squadre): resume
 
 
 def prepare(ds, feats, teams: bool):
@@ -72,11 +73,14 @@ def make_fit(ds, X, cats, cfg, iters):
     return fit_predict
 
 
-def es_scores(ds, X, cats, cfg, log):
+def es_scores(ds, X, cats, cfg, log, fkey=""):
     """Early stopping sulle finestre di taratura: ritorna perdita media e iterazioni ottimali medie per modello."""
+    ck = f"{fkey}|{json.dumps(cfg, sort_keys=True)}|{'team_h' in X}"
+    cache = L.load_json(ES_CACHE) or {}
+    if ck in cache:
+        log(f"   {cfg} (cache) -> {cache[ck]}")
+        return cache[ck]
     res = {"h": [], "a": [], "c": []}
-    for s, tr, te in C.folds(ds, C.SELEZIONE):
-        pass
     k_prev, k = None, 0
     for s, tr, te in C.folds(ds, C.SELEZIONE):
         k = 0 if s != k_prev else k + 1
@@ -91,21 +95,24 @@ def es_scores(ds, X, cats, cfg, log):
             res[key].append((m.get_best_score()["validation"][name], m.get_best_iteration() + 1))
     out = {k: dict(loss=float(np.mean([a for a, _ in v])), it=int(np.mean([b for _, b in v]))) for k, v in res.items()}
     log(f"   {cfg} -> {out}")
+    cache = L.load_json(ES_CACHE) or {}
+    cache[ck] = out
+    L.save_json(ES_CACHE, cache)
     return out
 
 
-def tune(ds, feats, log):
+def tune(ds, feats, log, fkey=""):
     """Griglia (senza squadre) poi confronto con le squadre come categoriche. Ritorna cfg, iters, teams."""
     X, cats = prepare(ds, feats, teams=False)
     best = None
     for cfg in GRID:
-        o = es_scores(ds, X, cats, cfg, log)
+        o = es_scores(ds, X, cats, cfg, log, fkey)
         tot = sum(v["loss"] for v in o.values())
         if best is None or tot < best[0]:
             best = (tot, cfg, o)
     cfg, o = best[1], best[2]
     Xt, catst = prepare(ds, feats, teams=True)
-    ot = es_scores(ds, Xt, catst, cfg, log)
+    ot = es_scores(ds, Xt, catst, cfg, log, fkey)
     tot_t = sum(v["loss"] for v in ot.values())
     log(f"  senza squadre {best[0]:.4f} vs con squadre {tot_t:.4f}")
     teams = tot_t < best[0] - 1e-4
@@ -123,7 +130,7 @@ if __name__ == "__main__":
     hp = L.load_json(HP_PATH)
     key = L.fs_tag(args)
     if args.tune or hp is None or key not in hp:
-        cfg, iters, teams, a, b = tune(ds, feats, print)
+        cfg, iters, teams, a, b = tune(ds, feats, lambda *a: print(*a, flush=True), key)
         hp = (hp or {})
         hp[key] = dict(cfg=cfg, iters=iters, teams=teams, feature_set=args.feature_set, extra=args.extra,
                        loss_senza_squadre=a, loss_con_squadre=b)
