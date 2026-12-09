@@ -117,12 +117,31 @@ Risultati (71.264 partite 2016/17–2025/26 con Pinnacle, log-loss 1X2, più bas
 A 1,0175 · B 1,0159 · C 1,0142 · **C+ (XGBoost con i rating di B) 1,0119** · Pinnacle apertura 1,0005 · chiusura 0,9973.
 C+ dimezza quasi la distanza dal mercato rispetto al modello del motore. Nessun modello batte Pinnacle e la
 combinazione col mercato non migliora la log-loss. Però la chiusura si muove verso XGBoost quando questo
-si discosta dall'apertura (t = 34): è il segnale da sfruttare nel backtest.
+si discosta dall'apertura (t = 6–10 con errori raggruppati per giornata): è il segnale provato nel backtest
+(`ml/BACKTEST_MODELLI.md`), dove alza il CLV ma non il ROI reale.
+
+**Fase di miglioramento (protocollo v2, sintesi in `ml/RISULTATI_V2_SINTESI.md`).** Scelte fatte solo su
+2014/15–2017/18, test 2018/19–2026/27 guardato una volta sola. 107 feature nuove (`ml/features_v2.py`) e selezione
+(`ml/feature_selection.py`, insieme `selezione_v2`); riaddestrati con taratura leggera A/B v2, LightGBM, XGBoost v2,
+CatBoost, GLM regolarizzato, Random Forest; stacking log-lineare (`ml/stacking.py`). Log-loss 1X2 sul test:
+C+ 1,0127 → **stacking v2 1,0103** (z = 8,5; meglio in tutte le 9 stagioni) · Pinnacle apertura 1,0017. Nel
+backtest di tutti i modelli (`ml/backtest_report/tabelle_v2.md`) i filtri v2 portano il CLV a +2,1–2,5%, ma nessuno
+migliora il ROI reale rispetto alla strategia senza filtro.
 
 ```bash
 python3 -m ml.dataset && python3 -m ml.geo && python3 -m ml.dataset   # dataset (geo serve per le distanze)
 python3 -m ml.models.dixon_coles ; python3 -m ml.models.ratings ; python3 -m ml.models.gbm [--rating]
 python3 -m ml.models.motore_dc ; python3 -m ml.evaluate
+# protocollo v2
+python3 -m ml.features_v2 ; python3 -m ml.feature_selection
+python3 -m ml.models.dixon_coles_v2 --final ; python3 -m ml.models.ratings_v2 --final
+python3 -m ml.tuning --lib lgbm ; python3 -m ml.models.lgbm ; python3 -m ml.tuning --lib xgb ; python3 -m ml.models.xgb_v2
+python3 -m ml.models.catboost_model --feature-set selezione_v2 --extra features_v2.parquet --name catboost_v2   # idem glm_model, rf_model
+python3 -m ml.stacking --modelli dixon_coles_v2 ratings_v2 lgbm xgb_v2 catboost_v2 glm_v2 rf_v2 --nome stack_v2
+python3 -m ml.confronto_selezione                      # confronto sulle sole stagioni di selezione
+python3 -m ml.evaluate --dal 1819 --out ml/RISULTATI_V2.md
+OMP_NUM_THREADS=1 python3 -m ml.backtest_modelli --modello-griglia stack_v2 --out ml/backtest_report/tabelle_v2.md \
+    --modelli-extra dixon_coles_v2 ratings_v2 catboost catboost_v2 glm glm_v2 rf rf_v2 lgbm xgb_v2 stack_v2
 ```
 
 ## Comandi (dalla cartella `valuebet/`)

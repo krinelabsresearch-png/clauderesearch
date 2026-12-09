@@ -367,6 +367,9 @@ def run(T: pd.DataFrame, s: dict, profile: str, seasons: list[str], cfg) -> tupl
 
 
 # =========================================================================== griglia delle strategie nuove
+GRID_MODEL = "C+"  # modello delle strategie S1–S4 (cambia con --modello-griglia)
+
+
 def grid_strategies() -> list[dict]:
     g = []
     for fus in ("lin", "log"):
@@ -375,15 +378,15 @@ def grid_strategies() -> list[dict]:
                 for ev in (0.01, 0.02):
                     nm = (f"{'lineare' if fus == 'lin' else 'log-lineare'} w={w:.2f}"
                           f"{' + accordo' if agree else ''} EV≥{ev:.0%}")
-                    g.append(strat(nm, "C+", 0.0 if agree else None, fus, w, ev,
+                    g.append(strat(nm, GRID_MODEL, 0.0 if agree else None, fus, w, ev,
                                    famiglia="S1 fusione lineare" if fus == "lin" else "S2 pool log-lineare"))
     for x in (0.0, 0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.075):
         for ev in (0.01, 0.02):
-            g.append(strat(f"disaccordo ≥ {x * 100:.1f} pp EV≥{ev:.0%}", "C+", x, None, 0.0, ev,
+            g.append(strat(f"disaccordo ≥ {x * 100:.1f} pp EV≥{ev:.0%}", GRID_MODEL, x, None, 0.0, ev,
                            famiglia="S3 disaccordo minimo"))
     for w in (0.1, 0.2, 0.3):
         for x in (0.01, 0.02, 0.03):
-            g.append(strat(f"lineare w={w:.2f} + disaccordo ≥ {x * 100:.0f} pp", "C+", x, "lin", w, 0.01,
+            g.append(strat(f"lineare w={w:.2f} + disaccordo ≥ {x * 100:.0f} pp", GRID_MODEL, x, "lin", w, 0.01,
                            famiglia="S4 fusione + disaccordo"))
     return g
 
@@ -585,6 +588,8 @@ def main(argv=None):
     ap.add_argument("--verifica", action="store_true", help="confronto esatto con vbengine.backtest.simulate")
     ap.add_argument("--verifica-stagioni", default="2324,1718,2627")
     ap.add_argument("--out", default=None, help="file markdown delle tabelle (default: <cache>/tabelle.md)")
+    ap.add_argument("--modello-griglia", default="C+",
+                    help="modello usato dalle strategie tarate S1–S4 (es. stack_v2, se aggiunto con --modelli-extra)")
     ap.add_argument("--modelli-extra", nargs="*", default=[],
                     help="altri modelli da provare come filtro: nome=file (file in ml/preds senza .parquet)")
     a = ap.parse_args(argv)
@@ -592,6 +597,8 @@ def main(argv=None):
     profiles = {p: profile_config(p) for p in ("adm", "ampio")}  # la tabella contiene sempre entrambi
     T, stats = build_all(a.cache, profiles)
     T = add_extra_models(T, a.modelli_extra)
+    global GRID_MODEL
+    GRID_MODEL = a.modello_griglia
     log(f"righe mercato nell'universo comune: {len(T)}")
     L = ["# Tabelle generate da ml/backtest_modelli.py", "",
          f"Generato il {dt.datetime.now():%Y-%m-%d %H:%M}.", ""]
@@ -643,9 +650,12 @@ def main(argv=None):
         L += [f"### {p}: per mercato (fuori campione)", ""]
         L += market_tbl([(s["nome"], b) for s, b, _ in res_test])
         L.append("")
-        # sovrapposizione DC del motore vs C+
-        bd = res_test[0][1]
-        bc = res_test[5][1]
+        # sovrapposizione DC del motore vs C+ (indici cercati per nome: i modelli extra spostano le posizioni)
+        idx = {st["nome"]: i for i, (st, _, _) in enumerate(res_test)}
+        i_dc, i_cp, i_nf = (idx["Motore attuale (DC del motore, stima diretta)"], idx["C+ · XGBoost con rating"],
+                            idx["Nessun filtro (solo sharp vs soft)"])
+        bd = res_test[i_dc][1]
+        bc = res_test[i_cp][1]
         L += [f"### {p}: scommesse in comune tra filtro DC del motore e filtro C+ (fuori campione)", ""]
         ov = overlap(bd, bc, "DC motore", "C+")
         L += table(["gruppo", "scommesse", "CLV medio", "IC 95%", "z", "ROI flat"],
@@ -676,7 +686,7 @@ def main(argv=None):
         L += ["", f"CLV medio filtro C+ − filtro DC del motore, per stagione:", ""]
         L += table([f"{s[:2]}/{s[2:]}" for s in TEST] + ["C+ meglio"], [cells + [f"{wins}/{len(TEST)}"]])
         # il filtro C+ separa le scommesse buone? (scommesse senza filtro tenute / scartate da C+)
-        bn = res_test[6][1]
+        bn = res_test[i_nf][1]
         ov3 = overlap(bn, bc, "nessun filtro", "C+")
         L += ["", f"Scommesse senza filtro tenute o scartate dal filtro C+ (e, sotto, dal filtro DC del motore):", ""]
         ov4 = overlap(bn, bd, "nessun filtro", "DC motore")
@@ -685,8 +695,8 @@ def main(argv=None):
                     for lab, m in [("tenute da C+", ov3[0][1]), ("scartate da C+", ov3[1][1]),
                                    ("tenute dal DC motore", ov4[0][1]), ("scartate dal DC motore", ov4[1][1])]])
         # stagione per stagione (anche taratura): ROI flat delle scommesse tenute e scartate da C+
-        bn_all = pd.concat([res_tune[6][1], bn])
-        bc_all = pd.concat([res_tune[5][1], bc])
+        bn_all = pd.concat([res_tune[i_nf][1], bn])
+        bc_all = pd.concat([res_tune[i_cp][1], bc])
         kc = set(zip(bc_all["event_key"], bc_all["market"], bc_all["sel"]))
         kept = np.array([k in kc for k in zip(bn_all["event_key"], bn_all["market"], bn_all["sel"])])
         hdr, c1, c2 = [], ["ROI flat tenute da C+"], ["ROI flat scartate da C+"]
@@ -708,11 +718,11 @@ def main(argv=None):
                 rr.append([s["nome"], len(g), pct(g.mean(), 1), num(g.mean() / (g.std(ddof=1) / math.sqrt(len(g))), 1)])
         L += table(["strategia", "scommesse", "ROI − CLV", "z (ES semplice)"], rr)
         # CLV medio del motore: contro la media PS+BFE con filtro sul margine (metrica di vbengine)
-        dmc = res_test[0][2]
+        dmc = res_test[i_dc][2]
         L += ["", f"CLV del motore attuale con la metrica di vbengine (media chiusura PS+BFE): {pct(dmc['clv_motore'])}."]
         # strategie nuove sullo stesso sottoinsieme di partite del filtro DC
         L.append("")
-        L += [f"### {p}: griglia delle strategie nuove (C+) — taratura 1617–1718 e, solo per controllo, 1819–2627", "",
+        L += [f"### {p}: griglia delle strategie nuove ({GRID_MODEL}) — taratura 1617–1718 e, solo per controllo, 1819–2627", "",
               "La scelta è fatta sulla colonna \"taratura\" (criterio: somma del CLV = profitto atteso a puntata fissa, "
               "con almeno 30 scommesse); la colonna di verifica NON è stata usata per scegliere.", ""]
         gr = []
