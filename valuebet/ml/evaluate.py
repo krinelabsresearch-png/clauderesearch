@@ -26,7 +26,7 @@ DATA = os.path.join(ROOT, "ml", "data")
 PREDS = os.path.join(ROOT, "ml", "preds")
 OUT = os.path.join(ROOT, "ml", "RISULTATI_MODELLI.md")
 G = 7
-NAMES = {"dixon_coles": "A · Dixon-Coles dinamico", "ratings": "B · Rating + logit ordinato",
+NAMES = {"motore_dc": "0 · Dixon-Coles del motore (precedente)", "dixon_coles": "A · Dixon-Coles dinamico", "ratings": "B · Rating + logit ordinato",
          "gbm": "C · XGBoost", "gbm_rating": "C+ · XGBoost con rating", "media_abc": "Media A+B+C",
          "pin_ap": "Pinnacle apertura", "pin_ch": "Pinnacle chiusura", "bfe_ch": "Betfair chiusura"}
 
@@ -172,7 +172,7 @@ def main():
     bfe_ch, _ = market(e, "bfe_ch")
     has_pin = np.isfinite(pin_ch).all(1) & np.isfinite(pin_ap).all(1)
     preds = {k: model_arrays(v, mid) for k, v in models.items()}
-    order = [k for k in ["dixon_coles", "ratings", "gbm", "gbm_rating", "media_abc"] if k in preds]
+    order = [k for k in ["motore_dc", "dixon_coles", "ratings", "gbm", "gbm_rating", "media_abc"] if k in preds]
     order += [k for k in preds if k not in order]
     lines = ["# Risultati dei modelli statistici (calcio)", "",
              f"Partite valutate: {len(e)} (stagioni {e['stagione'].min()}–{e['stagione'].max()}, 22 campionati), "
