@@ -38,6 +38,7 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
 
 ## Note di avanzamento
 
+- 2026-12-09: curva di apprendimento (ml/CURVA_APPRENDIMENTO.md): plateau, la distanza da Pinnacle non dipende dai dati.
 - 2026-12-09 19:10 UTC: TUTTO COMPLETATO. Sintesi in ml/RISULTATI_V2_SINTESI.md; tabelle in ml/RISULTATI_V2.md e
   ml/backtest_report/tabelle_v2.md. Promemoria orario cancellato.
 

@@ -130,6 +130,8 @@ migliora il ROI reale rispetto alla strategia senza filtro.
 Confronto diretto "solo distanza da Pinnacle" contro "Pinnacle + conferma dello stacking v2"
 (`ml/backtest_conferma.py`, sintesi in `ml/BACKTEST_CONFERMA.md`): la conferma alza il CLV ma abbassa il ROI
 (portafoglio ampio +1,9% contro −1,3%); meglio non filtrare.
+Curva di apprendimento (`ml/curva_apprendimento.py`, sintesi in `ml/CURVA_APPRENDIMENTO.md`): passare da 7 a
+tutte le stagioni toglie solo 0,1‰ di distanza da Pinnacle (circa 9‰); circa il 90% del divario non dipende dalla quantità di dati.
 
 ```bash
 python3 -m ml.dataset && python3 -m ml.geo && python3 -m ml.dataset   # dataset (geo serve per le distanze)
