@@ -18,13 +18,14 @@ Passi
 2. base_v1 + una nuova famiglia di ml/data/features_v2.parquet alla volta; tutte_v2 = base + tutte le nuove.
 3. Ablazione per famiglia (una alla volta; classifica+motivazione e tiri+angoli+stile accorpate) a partire da
    tutte_v2; pesi temporali con emivita 1, 2, 4 anni.
-4. Rimozione greedy delle famiglie la cui ablazione migliora (Δ <= 0 in media e in almeno 3 stagioni su 4;
-   si toglie davvero solo se, tolta insieme alle precedenti, l'obiettivo non peggiora più di 0,1‰), poi ridondanza
+4. (Opzionale, --greedy: rimozione greedy delle famiglie la cui ablazione migliora. Di default NON si fa: tutte
+   le ablazioni hanno |Δ| < 0,5‰, dentro il rumore tra semi.) Ridondanza
    dentro le famiglie con importanza per permutazione a gruppi (stessa statistica per casa/trasferta/diff,
    permutate insieme) sulle finestre di selezione: per ogni statistica si tengono al più 2 finestre e si
    eliminano i gruppi con importanza <= 0.
-5. ml/data/feature_sets.json: base_v1, tutte_v2, selezione_v2, compatto_v2 (+ ml/data/feature_sets_info.json
-   con emivita consigliata e risultati).
+5. ml/data/feature_sets.json: base_v1, tutte_v2, selezione_v2 (il candidato più piccolo che non peggiora
+   tutte_v2 di più di 0,1‰), compatto_v2 (gruppi più importanti fino a ~50 colonne); poi pesi temporali con
+   emivita 1, 2, 4 anni su tutte_v2 e ml/data/feature_sets_info.json con l'emivita consigliata.
 Le previsioni di ogni configurazione sono in ml/data/cache_v2/sel/ (si riparte da lì dopo un riavvio).
 """
 from __future__ import annotations
