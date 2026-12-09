@@ -19,7 +19,7 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
       verso i modelli più di quanto giustifichino gli esiti → giudicare i modelli anche sul ROI reale
 - [x] Protocollo v2, `ml/common.py`, `ml/stacking.py`, `ml/evaluate.py --dal --modelli`,
       `ml/backtest_modelli.py --modelli-extra`
-- [ ] Feature engineering + selezione (subagente Opus): `ml/features_v2.py` → `ml/data/features_v2.parquet`,
+- [x] Feature engineering + selezione (subagente Opus; FATTO 12:50, consigliato selezione_v2 = 185 feature, niente pesi temporali): `ml/features_v2.py` → `ml/data/features_v2.parquet`,
       `ml/feature_selection.py` → `ml/data/feature_sets.json` (chiavi base_v1, tutte_v2, selezione_v2, compatto_v2)
 - [ ] Modelli alternativi (subagente Sonnet): `ml/models/catboost_model.py`, `glm_model.py`, `rf_model.py`,
       `bivariate.py` (+ `bivariate_params.json`) → `ml/preds/{catboost,glm,rf}.parquet`
@@ -37,6 +37,10 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
       (scheduled task "Ripresa automatica lavori modelli calcio") quando tutto è finito
 
 ## Note di avanzamento
+
+- 2026-12-09 13:05 UTC: feature_sets.json pronto; corretto doppione lega_cat in common.feature_list; rigenerato
+  features_v2.parquet. Avviati: subagente Opus XGBoost v2 + LightGBM con Optuna (preds xgb_v2, lgbm); il subagente
+  modelli rilancerà CatBoost/GLM/RF su selezione_v2 (preds catboost_v2, glm_v2, rf_v2) dopo l'RF base.
 
 - 2026-12-09 ~12:40 UTC: FATTO riaddestramento A/B v2 (commit 0c998f6): preds/dixon_coles_v2 e ratings_v2 (1415-2627),
   data/ratings_features_v2.parquet; hp quasi invariati (A: k 6->4; B: solo Elo ritoccato), guadagno ~1e-3.

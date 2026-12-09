@@ -58,7 +58,8 @@ def feature_list(ds: pd.DataFrame, feature_set: str | None = None) -> list[str]:
         feats = [c for c in ds.columns if c.startswith(prefixes + extra)] + ["livello_lega", "lega_cat", "paese_cat"]
     bad = [c for c in feats if c.startswith(FORBIDDEN)]
     assert not bad, f"feature vietate: {bad}"
-    return [c for c in feats if c in ds.columns]
+    # dict.fromkeys: toglie i doppioni (lega_cat ha anche il prefisso "lega_") mantenendo l'ordine
+    return [c for c in dict.fromkeys(feats) if c in ds.columns]
 
 
 def folds(ds: pd.DataFrame, seasons: list[str]):
