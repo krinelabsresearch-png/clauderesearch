@@ -38,6 +38,10 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
 
 ## Note di avanzamento
 
+- 2026-12-09 12:25 UTC: secondo limite (reset 12:20) e riavvio container alle ~10:20 (uccisi ablazione e RF).
+  Ripresi i subagenti feature (ablazione passo 3 finita) e modelli (RF da rilanciare). Avviato in parallelo il
+  subagente Sonnet di riaddestramento A/B v2 (uscite dixon_coles_v2 / ratings_v2, hp in *_v2_hp.json).
+
 - 2026-12-09 07:21 UTC: limite di 5 ore raggiunto alle ~05:30 e container riavviato; subagenti feature e modelli
   ripresi (SendMessage). Su disco: features_v2.parquet, script di selezione, catboost/glm/rf/bivariate (parziali).
 - 2026-12-09: lanciati in parallelo i subagenti feature (Opus) e modelli alternativi (Sonnet); backtest C+ completato.
