@@ -23,7 +23,7 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
       `ml/feature_selection.py` → `ml/data/feature_sets.json` (chiavi base_v1, tutte_v2, selezione_v2, compatto_v2)
 - [ ] Modelli alternativi (subagente Sonnet): `ml/models/catboost_model.py`, `glm_model.py`, `rf_model.py`,
       `bivariate.py` (+ `bivariate_params.json`) → `ml/preds/{catboost,glm,rf}.parquet`
-- [ ] Ottimizzazione iperparametri con Optuna (subagente Sonnet, DOPO feature_sets.json): LightGBM e XGBoost,
+- [x] (FATTO 18:30: lgbm, xgb_v2; selezione −2,4/−2,7‰ vs C+) Ottimizzazione iperparametri con Optuna (DOPO feature_sets.json): LightGBM e XGBoost,
       pesi temporali, finestra; script `ml/models/lgbm.py` e `ml/tuning.py` → `ml/preds/{lgbm,xgb_v2}.parquet`
 - [ ] SUBITO DOPO la feature engineering (richiesta utente, in parallelo al resto): riaddestrare tutti i modelli in modo
       intelligente con un minimo di validazione degli iperparametri sulle stagioni di selezione:
@@ -37,6 +37,9 @@ funzioni comuni in `ml/common.py`; mai `mkt_*` come feature; niente scommesse re
       (scheduled task "Ripresa automatica lavori modelli calcio") quando tutto è finito
 
 ## Note di avanzamento
+
+- 2026-12-09 18:30 UTC: FATTI preds lgbm e xgb_v2 (selezione_v2, niente pesi temporali, rho ~0). In corso
+  catboost_v2 e poi rf_v2 (glm_v2 fatto). Poi: stacking, test finale, backtest di tutti i modelli.
 
 - 2026-12-09 17:25 UTC: terzo limite (reset 17:20) e riavvio alle ~15:06. Fatti: preds lgbm (14:19), rf base (14:56).
   Rilanciata la catena XGBoost v2 (scratchpad/run_xgb_v2.sh, riprende da sqlite); ripresi i subagenti GBM e modelli
