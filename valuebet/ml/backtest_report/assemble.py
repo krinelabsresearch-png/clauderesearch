@@ -15,7 +15,7 @@ def section(title_start, level=None):
     raise SystemExit("sezione non trovata: " + title_start)
 
 S = section
-parts = open("/tmp/claude-0/s/213505076758/scratchpad/report/template.md").read()
+parts = open(__import__("os").path.join(__import__("os").path.dirname(__file__), "template.md")).read()
 def repl(m):
     key = m.group(1)
     if key.endswith("|ROI"):
